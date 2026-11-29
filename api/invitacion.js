@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
       while (hist.length && hist[0].role !== 'user') hist.shift();
       const msgs = hist.concat([{ role: 'user', content: q }]);
       cuentas.set(ip, n + 1); total++;
-      const txt = await claude(key, KB + PROD + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
+      const txt = await claude(key, KB + PROD + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin asteriscos, negritas, títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
       return res.status(200).json({ respuesta: txt });
     }
 

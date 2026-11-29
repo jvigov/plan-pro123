@@ -956,7 +956,7 @@ Responde solo JSON: {"opciones":[{"titulo":"2-4 palabras","mensaje":"..."},{"tit
   try{const q2=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modo:'pregunta',q,hist:H.slice(-6),nombre:S.nombre||'',patro:S.patro||''})});
    if(q2.status===429){toast('Llegaste al límite de hoy. Mañana tienes más.')}
    else if(!q2.ok)throw 0;
-   else{const a=await q2.json();H.push({r:'u',t:q},{r:'a',t:String(a.respuesta||'')});H=H.slice(-12);u.n++;
+   else{const a=await q2.json();H.push({r:'u',t:q},{r:'a',t:String(a.respuesta||'').replace(/\*\*|__|^#+\s*/gm,'')});H=H.slice(-12);u.n++;
     try{localStorage.setItem(HK,JSON.stringify(H));localStorage.setItem(LK,JSON.stringify(u))}catch(e){}$('coachTxt').value='';draw()}}
   catch(e){toast('No se pudo responder ahora. Intenta de nuevo.')}
   $('coachGo').disabled=false;$('coachGo').textContent='Preguntar'}}catch(e){}})();
