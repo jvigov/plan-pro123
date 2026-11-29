@@ -43,9 +43,10 @@ Responde solo JSON, sin texto antes ni después: {"opciones":[{"titulo":"2-4 pal
     const j = await r.json();
     if (!r.ok) return res.status(502).json({ error: 'ia', detalle: j && j.error && j.error.type });
     const txt = (j.content || []).map(c => c.text || '').join('');
-    const m = txt.match(/\{[\s\S]*\}/);
-    const out = m ? JSON.parse(m[0]) : null;
-    if (!out || !Array.isArray(out.opciones)) return res.status(502).json({ error: 'formato' });
+    let out = null;
+    const a = txt.indexOf('{'), z = txt.lastIndexOf('}');
+    if (a >= 0 && z > a) { try { out = JSON.parse(txt.slice(a, z + 1)) } catch (e) { out = null } }
+    if (!out || !Array.isArray(out.opciones)) return res.status(502).json({ error: 'formato', stop: j.stop_reason, tipos: (j.content || []).map(c => c.type), muestra: txt.slice(0, 300) });
     return res.status(200).json(out);
   } catch (e) { return res.status(502).json({ error: 'ia' }); }
 };
