@@ -35,18 +35,20 @@ Responde solo JSON, sin texto antes ni después: {"opciones":[{"titulo":"2-4 pal
 
   cuentas.set(ip, n + 1); total++;
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const llamar = extra => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 600, messages: [{ role: 'user', content: prompt }] })
+      body: JSON.stringify(Object.assign({ model: MODEL, max_tokens: 3000, messages: [{ role: 'user', content: prompt }] }, extra))
     });
+    let r = await llamar({ thinking: { type: 'disabled' } });
+    if (r.status === 400) r = await llamar({});
     const j = await r.json();
     if (!r.ok) return res.status(502).json({ error: 'ia', detalle: j && j.error && j.error.type });
     const txt = (j.content || []).map(c => c.text || '').join('');
     let out = null;
     const a = txt.indexOf('{'), z = txt.lastIndexOf('}');
     if (a >= 0 && z > a) { try { out = JSON.parse(txt.slice(a, z + 1)) } catch (e) { out = null } }
-    if (!out || !Array.isArray(out.opciones)) return res.status(502).json({ error: 'formato', stop: j.stop_reason, tipos: (j.content || []).map(c => c.type), muestra: txt.slice(0, 300) });
+    if (!out || !Array.isArray(out.opciones)) return res.status(502).json({ error: 'formato' });
     return res.status(200).json(out);
   } catch (e) { return res.status(502).json({ error: 'ia' }); }
 };
