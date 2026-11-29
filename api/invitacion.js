@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
   const tipo = TIPO[b.tipo] ? b.tipo : 'c';
   if (!d) return res.status(400).json({ error: 'vacio' });
 
-  const prompt = `Eres coach de invitación de un equipo de distribuidores independientes de Fuxion en Latinoamérica (New Generaxion). Escribe 2 mensajes cortos de WhatsApp, en español neutro y cercano (tuteo), para que ${nombre} escriba a esta persona.
+  const prompt = `Eres coach de invitación de un equipo de distribuidores independientes de Fuxion en Latinoamérica (New Generaxion). Escribe 2 mensajes cortos de WhatsApp, en español neutro de Perú, cercano, tratando de TÚ (tú eres, tú tienes; nunca vos, sos, tenés ni usted), para que ${nombre} escriba a esta persona.
 Tipo de contacto: ${TIPO[tipo]}.
 Lo que cuenta de la persona: """${d}"""
 Método del equipo: si es caliente, el objetivo es agendar una reunión (Zoom, Meet o en persona) con 2 opciones de horario, sin explicar el negocio por chat. Si es frío o no le habla hace tiempo, primero reconectar con interés genuino (familia, ocupación, recreación, misión) y luego ofrecer un video corto de 4 minutos preguntando "si te lo mando, ¿lo ves?". Postura segura, sin rogar, sin presión.
