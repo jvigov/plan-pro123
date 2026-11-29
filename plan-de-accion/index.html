@@ -410,6 +410,12 @@ textarea.story{width:100%;font-family:inherit;font-size:16px;line-height:1.5;col
     <label class="f" style="margin:0 0 6px">¿A quién vas a invitar?</label>
     <select id="pickName"></select>
   </div>
+  <div class="card ai" id="coachBox" hidden><label class="f">💬 Pregúntale al coach</label>
+    <p class="mini" style="margin:0 0 8px">Cómo invitar, qué responder, cómo presentar, qué sigue con un contacto, cómo usar esta herramienta… Pregunta como le preguntarías a tu patrocinador.</p>
+    <div id="coachLog"></div>
+    <textarea id="coachTxt" rows="2" placeholder="Ej. Mi amigo me dijo que es pirámide, ¿qué le respondo?"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn teal" id="coachGo" style="flex:1">Preguntar</button><button class="btn ghost" id="coachClr" style="font-size:14px">Nueva</button></div>
+    <p class="mini" style="margin:6px 0 0">Respuestas generadas con IA según el método del equipo. Ante cualquier duda, confirma con tu patrocinador.</p></div>
   <div class="card ai" id="aiBox" hidden><label class="f">✨ Arma tu invitación con IA</label>
     <p class="mini" style="margin:0 0 8px">Cuéntame de la persona y te doy 2 mensajes listos para enviar.</p>
     <textarea id="aiTxt" rows="3" placeholder="Ej. Es mi prima Carla, trabaja en un banco, siempre dice que no le alcanza el tiempo. No hablamos hace meses."></textarea>
@@ -796,8 +802,8 @@ function chats(n,yo){return{
  c:[['me',`Hola ${n}, ¿cómo estás? ¿Tienes 5 minutos hoy para una llamada rápida? Quiero contarte algo y me importa tu opinión.`],['ot','¡Hola! Todo bien. ¿De qué se trata? Cuéntame por aquí nomás.'],['me','Por chat no lo voy a explicar bien y prefiero que lo escuches de mí. ¿Te llamo hoy a las 8 o mañana a la hora del almuerzo?'],['ot','Hoy a las 8 está bien.'],['me','¡Perfecto! Te llamo a las 8. Un abrazo.']],
  z:[['me',`Hola ${n}, ¡tanto tiempo! ¿Cómo has estado? Me acordé de ti y quería saludarte.`],['ot','¡Hola! Qué sorpresa. Todo bien, ¿y tú?'],['me','¡Muy bien! Oye, estoy empezando un proyecto y me gustaría contarte. ¿Tienes 5 minutos hoy para una llamada rápida? Me importa tu opinión.'],['ot','Claro, ¿de qué se trata?'],['me','Prefiero contártelo por llamada, por chat no lo voy a explicar bien. ¿Te llamo hoy a las 8 o mañana al mediodía?'],['ot','Mañana al mediodía.'],['me','¡Listo! Te llamo mañana. Un abrazo.']],
  r:[['me',`Hola ${n}, soy ${yo}, nos conocimos el sábado en la reunión del colegio. Me quedé pensando en tu taller, se nota que te encanta. ¿Hace cuánto lo tienes?`],['ot','¡Hola! Ya van 5 años, aunque hay meses en que el trabajo baja bastante.'],['me','Te entiendo. Justo empecé algo para tener un ingreso extra que no choca con lo que hago. ¿Estarías abierto a ver un video corto? Si no es para ti, cero problema.'],['ot','Ya, mándalo.'],['me','Genial. ¿Cuándo lo podrías ver con calma? Así te escribo después y me cuentas qué fue lo que más te gustó.']],
- f:[['me',`Hola ${n}, vi tu emprendimiento de postres, ¡se ven increíbles! ¿Hace cuánto empezaste?`],['ot','¡Gracias! Hace un año, más o menos.'],['me','Qué bien. Una pregunta: ¿estás abierta a otras formas de generar ingresos o por ahora te enfocas solo en tus postres?'],['ot','Mmm, depende. ¿Qué es?'],['me','Trabajo con un equipo de emprendedores que genera un ingreso extra con productos de bienestar. Si te envío un video de 10 minutos, ¿lo verías?'],['ot','Ok, mándalo.']]}}
-const OBJ=[['"¿Pero de qué se trata?"','"Justamente por eso te lo paso: toda la información está en el video, explicada mejor que como yo lo haría. Si te lo envío, ¿lo verías?"'],['"No, gracias"','"¡Cero problema, gracias por escucharme!" No le envíes la información igual. Pasas al siguiente nombre.'],['"No es para mí"','"Te entiendo. ¿A quién conoces que sí podría interesarle un ingreso extra?"'],['"¿Es multinivel? ¿Es pirámide?"','"Es una empresa de redes de mercadeo: se gana por productos que compran clientes reales. Por eso te paso la información, para que la veas y decidas tú."'],['"No tengo tiempo"','"Justo por eso pensé en ti: esto se hace en tus tiempos libres. ¿Tendrías 10 minutos esta semana para ver el video?"'],['"No tengo dinero"','"Te entiendo, y de eso se trata: generar un ingreso extra. Primero mira la información; decidir viene después."'],['"Yo no sé vender"','"Yo tampoco era vendedor. Aquí recomiendas y compartes información, y yo te acompaño."'],['"Mándame todo por aquí"','"Claro, te lo mando. Es un video de 10 minutos. ¿Cuándo lo podrías ver con calma, para escribirte después?"'],['"Lo voy a pensar"','"Perfecto. Del 1 al 10, ¿dónde estás ahora? ¿Qué te ayudaría a decidir?"'],['Te deja en visto','Un solo recordatorio en 24 a 48 horas: "¿Pudiste ver el video? ¿Qué fue lo que más te gustó?" Si no responde, pasas al siguiente sin insistir.']];
+ f:[['me',`Hola ${n}, vi tu emprendimiento de postres, ¡se ven increíbles! ¿Hace cuánto empezaste?`],['ot','¡Gracias! Hace un año, más o menos.'],['me','Qué bien. Una pregunta: ¿estás abierta a otras formas de generar ingresos o por ahora te enfocas solo en tus postres?'],['ot','Mmm, depende. ¿Qué es?'],['me','Trabajo con un equipo de emprendedores que genera un ingreso extra con productos de bienestar. Si te envío un video de 4 minutos, ¿lo verías?'],['ot','Ok, mándalo.']]}}
+const OBJ=[['"¿Pero de qué se trata?"','"Justamente por eso te lo paso: toda la información está en el video, explicada mejor que como yo lo haría. Si te lo envío, ¿lo verías?"'],['"No, gracias"','"¡Cero problema, gracias por escucharme!" No le envíes la información igual. Pasas al siguiente nombre.'],['"No es para mí"','"Te entiendo. ¿A quién conoces que sí podría interesarle un ingreso extra?"'],['"¿Es multinivel? ¿Es pirámide?"','"Es una empresa de redes de mercadeo: se gana por productos que compran clientes reales. Por eso te paso la información, para que la veas y decidas tú."'],['"No tengo tiempo"','"Justo por eso pensé en ti: esto se hace en tus tiempos libres. ¿Tendrías unos minutos esta semana para ver el video?"'],['"No tengo dinero"','"Te entiendo, y de eso se trata: generar un ingreso extra. Primero mira la información; decidir viene después."'],['"Yo no sé vender"','"Yo tampoco era vendedor. Aquí recomiendas y compartes información, y yo te acompaño."'],['"Mándame todo por aquí"','"Claro, te lo mando. Es un video de 4 minutos. ¿Cuándo lo podrías ver con calma, para escribirte después?"'],['"Lo voy a pensar"','"Perfecto. Del 1 al 10, ¿dónde estás ahora? ¿Qué te ayudaría a decidir?"'],['Te deja en visto','Un solo recordatorio en 24 a 48 horas: "¿Pudiste ver el video? ¿Qué fue lo que más te gustó?" Si no responde, pasas al siguiente sin insistir.']];
 
 const gX=()=>gSel==='demo'?null:S.lista.find(c=>c.id===gSel);
 const gN=()=>{const x=gX();return x?x.n.split(' ')[0]:'Carla'};
@@ -913,10 +919,10 @@ const due0=S.lista.filter(isDue).length;$('dueBadge').hidden=!due0;$('dueBadge')
  const LK=KEY+'_ia',hoy=new Date().toISOString().slice(0,10);
  $('aiGo').onclick=async()=>{const d=$('aiTxt').value.trim();if(!d){toast('Cuéntame algo de la persona');$('aiTxt').focus();return}
   let u={d:'',n:0};try{u=JSON.parse(localStorage.getItem(LK))||u}catch(e){}if(u.d!==hoy)u={d:hoy,n:0};
-  const out=$('aiOut');if(u.n>=10){out.textContent='Llegaste a 10 invitaciones por hoy. Mañana tienes 10 más.';return}
+  const out=$('aiOut');if(u.n>=25){out.textContent='Llegaste al límite de hoy. Mañana tienes más.';return}
   out.textContent='Pensando…';$('aiGo').disabled=true;
   try{let r;
-   if(mode==='api'){const q=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({d,tipo,nombre:S.nombre||''})});
+   if(mode==='api'){const q=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({d,tipo,nombre:S.nombre||'',patro:S.patro||''})});
     if(q.status===429){out.textContent='Llegaste al límite de hoy. Mañana tienes más.';$('aiGo').disabled=false;return}
     if(!q.ok)throw 0;r=await q.json()}
    else{const prompt=`Eres coach de invitación de un equipo de distribuidores independientes de Fuxion en Latinoamérica (New Generaxion). Escribe 2 mensajes cortos de WhatsApp, en español neutro y cercano (tuteo), para que ${S.nombre||'el socio'} escriba a esta persona.
@@ -934,6 +940,26 @@ Responde solo JSON: {"opciones":[{"titulo":"2-4 palabras","mensaje":"..."},{"tit
    if(r&&r.consejo){const p=document.createElement('p');p.className='mini';p.textContent='💡 '+String(r.consejo);out.append(p)}}
   catch(e){out.textContent=e&&e.code==='rate_limited'?'Espera un momento y vuelve a intentar.':'No se pudo generar ahora. Intenta de nuevo.'}
   $('aiGo').disabled=false}}catch(e){}})();
+
+/* ===== Coach New Generaxion (solo en el link público) ===== */
+(async()=>{try{const r=await fetch('/api/invitacion',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.ok||!j.coach)return;
+ const box=$('coachBox');box.hidden=false;const LK=KEY+'_ia',HK=KEY+'_coach';let H=[];try{H=JSON.parse(localStorage.getItem(HK))||[]}catch(e){}
+ const draw=()=>{const L=$('coachLog');L.innerHTML='';H.slice(-6).forEach(m=>{const d=document.createElement('div');d.className=m.r==='u'?'cq':'say';d.style.margin='0 0 8px';d.style.whiteSpace='pre-wrap';
+  if(m.r==='u'){d.style.textAlign='right';d.style.fontWeight='700';d.style.fontSize='15px'}d.textContent=m.t;
+  if(m.r==='a'){const b=document.createElement('button');b.className='copy';b.textContent='Copiar';b.onclick=()=>copyTxt(m.t);d.append(document.createElement('br'),b)}L.append(d)})};
+ draw();
+ $('coachClr').onclick=()=>{H=[];try{localStorage.removeItem(HK)}catch(e){}draw()};
+ $('coachGo').onclick=async()=>{const q=$('coachTxt').value.trim();if(!q){toast('Escribe tu pregunta');$('coachTxt').focus();return}
+  const hoy=new Date().toISOString().slice(0,10);let u={d:'',n:0};try{u=JSON.parse(localStorage.getItem(LK))||u}catch(e){}if(u.d!==hoy)u={d:hoy,n:0};
+  if(u.n>=25){toast('Llegaste al límite de hoy. Mañana tienes más.');return}
+  $('coachGo').disabled=true;$('coachGo').textContent='Pensando…';
+  try{const q2=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modo:'pregunta',q,hist:H.slice(-6),nombre:S.nombre||'',patro:S.patro||''})});
+   if(q2.status===429){toast('Llegaste al límite de hoy. Mañana tienes más.')}
+   else if(!q2.ok)throw 0;
+   else{const a=await q2.json();H.push({r:'u',t:q},{r:'a',t:String(a.respuesta||'')});H=H.slice(-12);u.n++;
+    try{localStorage.setItem(HK,JSON.stringify(H));localStorage.setItem(LK,JSON.stringify(u))}catch(e){}$('coachTxt').value='';draw()}}
+  catch(e){toast('No se pudo responder ahora. Intenta de nuevo.')}
+  $('coachGo').disabled=false;$('coachGo').textContent='Preguntar'}}catch(e){}})();
 </script>
 </body>
 </html>

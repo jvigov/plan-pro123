@@ -1,15 +1,30 @@
-// Invitación con IA para "Mi Plan de Acción" (New Generaxion).
-// Necesita la variable de entorno ANTHROPIC_API_KEY en Vercel. Sin ella, el botón no aparece.
-const LIM_IP = 10;      // invitaciones por persona (IP) al día
-const LIM_DIA = 1500;   // tope total al día (protege el costo)
+// Coach New Generaxion para "Mi Plan de Acción": arma invitaciones y responde preguntas.
+// Clave en Vercel: ANTHROPIC_API_KEY. Conocimiento en api/_lib/conocimiento.js.
+const KB = require('./_lib/conocimiento.js');
+const LIM_IP = 25;      // usos por persona (IP) al día
+const LIM_DIA = 2000;   // tope total al día
 const MODEL = process.env.IA_MODEL || 'claude-haiku-5-5';
 const cuentas = new Map(); let dia = '', total = 0;
-const TIPO = { c: 'me conoce bien (contacto caliente)', z: 'me conoce pero no le hablo hace tiempo', r: 'lo conocí hace poco', f: 'no me conoce: referido o redes (contacto frío)' };
+const TIPO = { c: 'me conoce bien (contacto caliente)', z: 'me conoce pero no le hablo hace tiempo (frío)', r: 'lo conocí hace poco (frío)', f: 'no me conoce: referido o redes (frío)' };
+const corta = (s, n) => String(s || '').trim().slice(0, n);
+
+async function claude(key, system, messages, max) {
+  const llamar = extra => fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify(Object.assign({ model: MODEL, max_tokens: max, system, messages }, extra))
+  });
+  let r = await llamar({ thinking: { type: 'disabled' } });
+  if (r.status === 400) r = await llamar({});
+  const j = await r.json();
+  if (!r.ok) throw new Error('ia');
+  return (j.content || []).map(c => c.text || '').join('').trim();
+}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const key = process.env.ANTHROPIC_API_KEY;
-  if (req.method === 'GET') return res.status(200).json({ ok: !!key });
+  if (req.method === 'GET') return res.status(200).json({ ok: !!key, coach: true });
   if (req.method !== 'POST') return res.status(405).json({ error: 'metodo' });
   if (!key) return res.status(503).json({ error: 'sin_clave' });
 
@@ -21,32 +36,37 @@ module.exports = async (req, res) => {
 
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b) } catch (e) { b = {} } }
   b = b || {};
-  const d = String(b.d || '').trim().slice(0, 800);
-  const nombre = String(b.nombre || 'el socio').trim().slice(0, 60);
-  const tipo = TIPO[b.tipo] ? b.tipo : 'c';
-  if (!d) return res.status(400).json({ error: 'vacio' });
+  const nombre = corta(b.nombre, 60) || 'el socio';
+  const patro = corta(b.patro, 60);
+  const ctx = `\n\n# CONTEXTO DE ESTE SOCIO\nNombre: ${nombre}.${patro ? ' Su patrocinador: ' + patro + '.' : ''}`;
 
-  const prompt = `Eres coach de invitación de un equipo de distribuidores independientes de Fuxion en Latinoamérica (New Generaxion). Escribe 2 mensajes cortos de WhatsApp, en español neutro de Perú, cercano, tratando de TÚ (tú eres, tú tienes; nunca vos, sos, tenés ni usted), para que ${nombre} escriba a esta persona.
+  try {
+    if (b.modo === 'pregunta') {
+      const q = corta(b.q, 600);
+      if (!q) return res.status(400).json({ error: 'vacio' });
+      const hist = (Array.isArray(b.hist) ? b.hist : []).slice(-6)
+        .filter(m => m && (m.r === 'u' || m.r === 'a') && m.t)
+        .map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: corta(m.t, 1200) }));
+      while (hist.length && hist[0].role !== 'user') hist.shift();
+      const msgs = hist.concat([{ role: 'user', content: q }]);
+      cuentas.set(ip, n + 1); total++;
+      const txt = await claude(key, KB + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
+      return res.status(200).json({ respuesta: txt });
+    }
+
+    const d = corta(b.d, 800);
+    const tipo = TIPO[b.tipo] ? b.tipo : 'c';
+    if (!d) return res.status(400).json({ error: 'vacio' });
+    const pedido = `Arma 2 opciones de primer mensaje de WhatsApp para que ${nombre} le escriba a esta persona, siguiendo el método del manual según el tipo de contacto.
 Tipo de contacto: ${TIPO[tipo]}.
 Lo que cuenta de la persona: """${d}"""
-Método del equipo: si es caliente, el objetivo es agendar una reunión (Zoom, Meet o en persona) con 2 opciones de horario, sin explicar el negocio por chat. Si es frío o no le habla hace tiempo, primero reconectar con interés genuino (familia, ocupación, recreación, misión) y luego ofrecer un video corto de 4 minutos preguntando "si te lo mando, ¿lo ves?". Postura segura, sin rogar, sin presión.
-Reglas: no prometas ingresos ni resultados de salud; no digas que un producto cura; no uses la palabra "oficial"; no menciones montos de dinero; máximo 60 palabras por mensaje; usa el nombre de la persona si aparece; máximo 1 emoji.
-Responde solo JSON, sin texto antes ni después: {"opciones":[{"titulo":"2-4 palabras","mensaje":"..."},{"titulo":"...","mensaje":"..."}],"consejo":"una frase corta sobre cómo seguir"}`;
-
-  cuentas.set(ip, n + 1); total++;
-  try {
-    const llamar = extra => fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify(Object.assign({ model: MODEL, max_tokens: 3000, messages: [{ role: 'user', content: prompt }] }, extra))
-    });
-    let r = await llamar({ thinking: { type: 'disabled' } });
-    if (r.status === 400) r = await llamar({});
-    const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: 'ia', detalle: j && j.error && j.error.type });
-    const txt = (j.content || []).map(c => c.text || '').join('');
-    let out = null;
-    const a = txt.indexOf('{'), z = txt.lastIndexOf('}');
+- Caliente: el mensaje busca la llamada o agendar la reunión con 2 opciones de horario; no explica el negocio ni manda video.
+- Frío: primero reconectar o romper el hielo con algo real de lo que contó (FORM); una de las opciones puede ofrecer el video de 4 minutos con "si te lo mando, ¿lo ves?".
+Máximo 60 palabras por mensaje, máximo 1 emoji, usa el nombre de la persona si aparece, sin montos de dinero.
+Responde solo JSON, sin texto antes ni después: {"opciones":[{"titulo":"2-4 palabras","mensaje":"..."},{"titulo":"...","mensaje":"..."}],"consejo":"una frase corta: qué hacer después de enviarlo"}`;
+    cuentas.set(ip, n + 1); total++;
+    const txt = await claude(key, KB + ctx, [{ role: 'user', content: pedido }], 1200);
+    let out = null; const a = txt.indexOf('{'), z = txt.lastIndexOf('}');
     if (a >= 0 && z > a) { try { out = JSON.parse(txt.slice(a, z + 1)) } catch (e) { out = null } }
     if (!out || !Array.isArray(out.opciones)) return res.status(502).json({ error: 'formato' });
     return res.status(200).json(out);
