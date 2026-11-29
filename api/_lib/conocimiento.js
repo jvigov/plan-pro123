@@ -74,6 +74,9 @@ El nuevo socio arma su Plan de Acción en sus primeras 48 horas con su patrocina
 # CALENDARIO FUXION
 Semana: miércoles 00:00 a martes 23:59. Periodo = 4 semanas; 13 periodos al año. Los cierres son a las 23:59 hora Lima. FuXion a veces mueve un cierre: confirmar con el patrocinador.
 
+# NOMBRES DE PRODUCTOS
+El producto se llama ALPHA BALANCE (en el empaque se escribe con la letra griega α). Nunca lo llames "O Balance" ni "OBalance".
+
 # SISTEMAS
 - Sistema educativo: FuXion Aware y Black Diamond (canales de YouTube @fuxionaware y @blackdiamond7495) y la App Aware.
 - Sistema de trabajo: Aware Play (aware-play.com): herramientas, videos descargables y presentaciones.

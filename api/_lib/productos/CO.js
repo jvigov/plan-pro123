@@ -4,7 +4,7 @@ module.exports = `# PRODUCTOS · catálogo FuXion Colombia (recibido nov 2026). 
 [p8] LIQUID FIBER $ 110,400 DP 28 X 5g Alimento a base de limón en polvo, fibra prebiótica para preparar bebida endulzada con stevia. Sabor a limón. R.S.: NSA-0008858-2020
 [p9] PRUNEX1 $ 138,100 DP 28 X 5g $ 38,700 CAJA 7 X 5g Alimento en polvo a base de linaza endulzado con Stevia. Sabor guindón. R.S.: NSA-004660-2018
 [p10] BERRY BALANCE $ 179,400 DP 28 X 5g Alimento en polvo a base de cranberry, endulzado con Stevia. Sabor cranberry piña. NSA-004661-2018
-[p11] OBALANCE $ 138,100 DP 28 X 5G Mezcla en polvo a base de espinaca para preparar bebida instantánea. Sabor Manzana Verde. R.S.: INVIMA No NSA-0008768-2020
+[p11] ALPHA BALANCE $ 138,100 DP 28 X 5G Mezcla en polvo a base de espinaca para preparar bebida instantánea. Sabor Manzana Verde. R.S.: INVIMA No NSA-0008768-2020
 [p12] REXET $ 138,100 DP 28 X 5g MIX DE EXTRACTOS VEGETALES (TUNA ROJA, ACEROLA, PEREJIL, CLOROFILA DE ALGAS, ALCACHOFA)+ MIX DE AMINOÁCIDOS (TAURINA, CISTEINA) + MIX DE MINERALES (ZINC, MAGNESIO)+MIX DE VITAMINAS (VITAMINA C, COMPLEJO B) Refresco efervescente que brinda una sensación de confort mientras te reactiva y cuidas tu hígado. R.S.: RSA-0019370-2022
 [p13] + BIOPRO $ 130,500 CAJA 14 X 25g Alimento en polvo a base de maltodextrina endulzado con Stevia. Alto contenido de proteínas con vitaminas y minerales. R.S.: RSiA 03I10411
 [p14] PROTEIN ACTIVE $ 151,900 CAJA 14 X 25g SABOR A VAINILLA Y CANELA SABOR A CHOCOLATE CON AVELLANAS Alimento en polvo para preparar bebida a base almidón de yuca, endulzado con estevia Disfrútala en sus sabores de Vainilla y Canela y Chocolate con Avellanas NSA-0017474-2022
