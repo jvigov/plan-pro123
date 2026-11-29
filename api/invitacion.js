@@ -42,7 +42,7 @@ module.exports = async (req, res) => {
   const ctx = `\n\n# CONTEXTO DE ESTE SOCIO\nNombre: ${nombre}.${patro ? ' Su patrocinador: ' + patro + '.' : ''} País: ${PROD.NOMBRES[String(b.pais||'PE').toUpperCase()] || 'Perú'}.`;
 
   try {
-    if (b.modo === 'pregunta') {
+    if (b.modo === 'pregunta' || b.modo === 'productos') {
       const q = corta(b.q, 600);
       if (!q) return res.status(400).json({ error: 'vacio' });
       const hist = (Array.isArray(b.hist) ? b.hist : []).slice(-6)
@@ -50,9 +50,13 @@ module.exports = async (req, res) => {
         .map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: corta(m.t, 1200) }));
       while (hist.length && hist[0].role !== 'user') hist.shift();
       const msgs = hist.concat([{ role: 'user', content: q }]);
+      // Coach del Plan de Acción: solo método (invitar, presentar, seguimiento, objeciones).
+      // Modo 'productos' (para la página principal de la academia): suma el catálogo del país.
+      let extra = '';
+      if (b.modo === 'productos') extra = PROD(String(b.pais || 'PE').toUpperCase()).texto;
+      else extra = `\n\n# TU ALCANCE EN ESTA HERRAMIENTA\nAquí eres el coach del MÉTODO: lista, invitar, presentar, seguimiento, objeciones, la ruta y cómo usar la herramienta. Si preguntan por productos, precios, nutrición o beneficios de un producto, responde en 1-2 frases que eso lo resuelven en la página principal de la academia New Generaxion o en el catálogo de su país en su oficina virtual (offix), y ofrécete a ayudar con cómo invitar o presentar. Si la objeción es "¿los productos funcionan?", responde con el método (que vea la información y pruebe; sin promesas de salud).`;
       cuentas.set(ip, n + 1); total++;
-      const P = PROD(String(b.pais || 'PE').toUpperCase());
-      const txt = await claude(key, KB + P.texto + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin asteriscos, negritas, títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
+      const txt = await claude(key, KB + extra + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin asteriscos, negritas, títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
       return res.status(200).json({ respuesta: txt });
     }
 
