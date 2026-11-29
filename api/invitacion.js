@@ -2,6 +2,7 @@
 // Clave en Vercel: ANTHROPIC_API_KEY. Conocimiento en api/_lib/conocimiento.js.
 const KB = require('./_lib/conocimiento.js');
 const PROD = require('./_lib/productos.js');
+const DOCTOR = require('./_lib/doctor.js');
 const LIM_IP = 25;      // usos por persona (IP) al día
 const LIM_DIA = 2000;   // tope total al día
 const MODEL = process.env.IA_MODEL || 'claude-haiku-5-5';
@@ -56,6 +57,12 @@ module.exports = async (req, res) => {
       if (b.modo === 'productos') extra = PROD(String(b.pais || 'PE').toUpperCase()).texto;
       else extra = `\n\n# TU ALCANCE EN ESTA HERRAMIENTA\nAquí eres el coach del MÉTODO: lista, invitar, presentar, seguimiento, objeciones, la ruta y cómo usar la herramienta. Si preguntan por productos, precios, nutrición o beneficios de un producto, responde en 1-2 frases que eso lo resuelven en la página principal de la academia New Generaxion o en el catálogo de su país en su oficina virtual (offix), y ofrécete a ayudar con cómo invitar o presentar. Si la objeción es "¿los productos funcionan?", responde con el método (que vea la información y pruebe; sin promesas de salud).`;
       cuentas.set(ip, n + 1); total++;
+      if (b.modo === 'productos') {
+        const c = PROD.crudo(String(b.pais || 'PE').toUpperCase());
+        const sys = DOCTOR + `\n\n# CATÁLOGO OFICIAL DEL PAÍS DEL CLIENTE: ${c.nombre}\n` + c.texto + `\n\n# FORMATO\nResponde en máximo 180 palabras, en texto simple para celular (sin asteriscos, títulos ni tablas; viñetas cortas con "•"). Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`;
+        const txt = await claude(key, sys, msgs, 1100);
+        return res.status(200).json({ respuesta: txt });
+      }
       const txt = await claude(key, KB + extra + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin asteriscos, negritas, títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
       return res.status(200).json({ respuesta: txt });
     }

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f0e">
+<title>Academia New Generaxion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: una app de bolsillo, clara para cualquier edad
+   IDEA una app de trabajo como las del celular: barra fija abajo, dos puertas (Camino / Biblioteca)
+   PICTURE la tarjeta "Hoy en Fuxion" con la cuenta regresiva y el siguiente paso, grande arriba
+   COLOUR negro grafito #0b0f0e con plata del logo, menta #12A596 como acción, lima #d8f5a2 para "hoy"
+   TYPE Sora títulos + Inter texto
+   LAYOUT columna de celular (máx 560px) centrada; en computadora la misma columna con aire a los lados */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0b0f0e);--card:light-dark(#ffffff,#151b1a);--ink:light-dark(#0e1512,#eef3f1);--mut:light-dark(#55635f,#9db0ab);--line:light-dark(#dde5e2,#26302e);--mint:#12A596;--lime:#d8f5a2;--top:#0b0f0e;--cV:#1E7BD4;--cT:#7a4fd0;--cH:#0f8f82;--cC:#b07800;--cD:#5b6b67}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:96px}
+.draft{background:#fff4c2;color:#5a4600;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+header.top{background:var(--top);color:#fff;padding:14px 16px 18px;border-radius:0 0 22px 22px}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.lock{display:inline-flex;align-items:center;gap:9px}.lock svg{height:34px;width:auto}
+.lock .t{display:flex;flex-direction:column;line-height:1;color:#d9d9d9}.lock b{font:600 15px Inter;letter-spacing:.14em;border-bottom:1px solid #8a8a8a;padding-bottom:3px;color:#ececec}.lock i{font-style:normal;font-size:9.5px;letter-spacing:.3em;padding-top:3px;color:#a8a8a8}
+.brand span.ac{font-size:13px;color:#a9b5b2;font-weight:600}
+.hoy{margin-top:16px;background:linear-gradient(135deg,#123b35,#0d2a26);border:1px solid #1f4c45;border-radius:18px;padding:14px 16px;cursor:pointer;width:100%;text-align:left;color:#fff}
+.hoy small{color:#a9d6cf;font-size:13px;font-weight:600}
+.hoy .big{font:700 22px Sora;margin-top:2px}
+.hoy .row1{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pill{background:var(--lime);color:#06302b;border-radius:99px;padding:3px 11px;font-weight:700;font-size:14px;white-space:nowrap}
+.hoy .when{font-size:14px;color:#d3e3e0}
+.hoy.hoy{display:block;padding:10px 12px}.h1{display:flex;align-items:baseline;gap:8px}.h1 b{font-size:15px;flex:1}.h2{display:block;font-size:12.5px;color:#cfe0dd;margin-top:2px}.h1>span:not(.chev){flex:1;font-size:12.5px;color:#cfe0dd;text-align:right}.h1 em{font-style:normal;color:var(--lime);font-weight:700}
+.clbl{display:block;font-size:12px;color:#a9d6cf;margin-top:8px;font-weight:600}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}.cell{border-radius:8px;padding:5px 2px;text-align:center;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.08);color:#cfe0dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cell small{display:block;font-size:10.5px;font-weight:600;opacity:.85}.cell.p{background:rgba(215,245,140,.18);color:#d9f0a6}.cell.n small{opacity:1;color:#0a4a40;font-weight:800}.cell.n{background:var(--lime);color:#06302b;font-weight:800}.chev{font-size:16px;color:#a9d6cf;width:20px;text-align:center}.hoy{padding:10px 12px;margin-top:10px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}.hi{width:34px;height:34px;border-radius:10px;background:rgba(215,245,140,.15);display:grid;place-items:center;color:var(--lime)}.hi svg{width:18px;height:18px}.hm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dots small{white-space:nowrap}.dots{display:flex;align-items:center;gap:4px;margin-top:3px}.dots i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.dots i.p{background:rgba(215,245,140,.55)}.dots i.n{background:var(--lime)}.dots small{margin-left:4px;font-size:11.5px;color:#a9c3bf;font-weight:500}.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.hoy .pill{font-size:13px}.hoy .big{font-size:20px;line-height:1.2;margin-top:6px}.hoy .sub{font-size:14px;color:#cfe0dd;font-weight:600}.hoy .when{display:block;font-size:12.5px;margin-top:6px}.hoy .mini{margin:8px 0 3px}.hoy .big em{font-style:normal;color:var(--lime)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 4px;position:relative}.mini i{height:8px;border-radius:4px;background:rgba(255,255,255,.16)}.mini i.p{background:rgba(215,245,140,.55)}.mini i.n{background:var(--lime)}
+.minil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:11.5px;color:#a9c3bf}.minil .n{color:var(--lime);font-weight:700}
+.hoy .more{display:block;margin-top:8px;font-size:13px;color:#a9d6cf;text-decoration:underline}
+.hoy .tz{font-size:13px;color:#a9c3bf;margin-top:4px}
+main{padding:16px}
+.sec{margin-top:22px}.sec:first-child{margin-top:4px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sh h2{font-size:20px}.sh a,.sh button.link{font-size:14px;font-weight:600;color:var(--mint);text-decoration:none;background:none;border:0;cursor:pointer}
+.next{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.next small{grid-column:1/-1;color:var(--mut);font-size:13px;font-weight:600}
+.next strong{font:700 18px Sora;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:13px;background:var(--mint);color:#fff;border:0;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.door b{font:700 17px Sora}.door span{font-size:14px;color:var(--mut);line-height:1.35}
+.door .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:50px}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter;outline:none;min-height:48px}
+.search:focus-within{border-color:var(--mint)}
+.search svg{width:20px;height:20px;flex:none;color:var(--mut)}
+.btn svg{width:18px;height:18px;flex:none}
+.door .ic svg{width:22px;height:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px}
+.chip i{width:10px;height:10px;border-radius:50%}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--mint)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;cursor:pointer;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.cat .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.cat b{font:700 16px Sora;line-height:1.2}.cat span{font-size:13px;color:var(--mut)}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;text-align:left;width:100%}
+.item .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.item b{display:block;line-height:1.25}.item span{font-size:13px;color:var(--mut)}
+.item .du{font-size:13px;color:var(--mut);white-space:nowrap}
+.item.done b::after{content:" ✓";color:var(--mint)}
+.ic svg{width:22px;height:22px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mint);font-weight:600;cursor:pointer;min-height:44px;padding:0}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.stage>button{width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:14px;background:none;border:0;cursor:pointer;text-align:left}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 16px Sora;background:var(--line)}
+.stage.cur .num{background:var(--lime);color:#06302b}
+.stage.full .num{background:var(--mint);color:#fff}
+.stage h3{font-size:17px}.stage small{font-size:13px;color:var(--mut)}
+.steps{padding:0 14px 14px;display:none}.stage.open .steps{display:block}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.ck{width:32px;height:32px;border-radius:10px;border:2px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;color:#fff;font-weight:700}
+.ck[aria-pressed=false]{color:var(--mut)}.ck[aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
+.step b{display:block;line-height:1.3}.step span{font-size:13px;color:var(--mut)}
+.step .open{margin-top:6px;background:none;border:0;color:var(--mint);font-weight:600;padding:0;cursor:pointer;min-height:32px}
+.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.node{flex:0 0 auto;width:84px;scroll-snap-align:center;display:grid;justify-items:center;gap:6px;background:none;border:0;cursor:pointer;position:relative;padding:0;color:var(--ink);font:inherit}
+.node::before{content:"";position:absolute;top:22px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}.node:first-child::before{display:none}
+.node.ok::before,.node.ok+.node::before{background:var(--mint)}
+.node .num{position:relative;z-index:1;transition:transform .25s}.node[aria-current=true] .num{transform:scale(1.15);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 35%,transparent)}
+.node.cur .num{background:var(--lime);color:#06302b}.node.ok .num{background:var(--mint);color:#fff}
+.node b{font-size:12.5px;line-height:1.2;text-align:center}.node small{font-size:11px;color:var(--mut)}
+.node .bar{width:44px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.node .bar i{display:block;height:100%;background:var(--mint)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;animation:pin .3s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.panel{animation:none}.node .num{transition:none}}
+.panel .lbl{font-size:12px;font-weight:700;color:var(--mint);margin:14px 0 4px}.panel h3{font-size:22px;margin:2px 0 6px}.panel p.ex{margin:0;font-size:15px;line-height:1.5}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.stepn{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.goal{font-size:13px;font-weight:600;background:color-mix(in srgb,var(--mint) 14%,transparent);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.wks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px;line-height:1.3}.wk b{display:block}.wk.now{background:var(--lime);color:#06302b;border-color:var(--lime)}.wk.past{opacity:.5}
+.yn{display:inline-flex;align-items:center;gap:8px;font:700 16px Sora}.ybt{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+.calhero{background:var(--top);color:#fff;border-radius:18px;padding:16px}
+.calhero small{color:#a9d6cf;font-weight:600;font-size:13px}.ch-big{font:800 24px Sora;margin-top:2px}.ch-big span{font-size:15px;color:#a9c3bf;font-weight:600}
+.ch-rng{color:#d3e3e0;font-size:14px;margin-top:2px}.ch-cd{display:inline-block;margin:10px 0 4px;background:var(--lime);color:#06302b;border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px}
+.calhero .wks{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.calhero .wk{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff}.calhero .wk.now{background:var(--lime);color:#06302b}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+.tl .sg{height:12px;border-radius:6px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}.tl .sg i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
+.tll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:12px;color:#cfe0dd;line-height:1.3}.tll b{display:block;color:#fff;font-size:13px}.tll .now b{color:var(--lime)}
+.dot{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:5px solid var(--lime);box-shadow:0 0 0 6px rgba(215,245,140,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(215,245,140,.05)}}@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.how{display:grid;gap:8px}.eq{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0 6px}.ch{padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--mint) 14%,transparent);font-size:12.5px;font-weight:700}.ch.hl{background:var(--lime);color:#06302b}.ar{font-weight:700;color:var(--mut)}.hw{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.hw .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--mint) 16%,transparent);font:800 16px Sora;color:var(--mint)}.hw b{display:block}.hw span{font-size:14px;color:var(--mut)}
+.prow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none}.prow::-webkit-scrollbar{display:none}
+.prow .pc{flex:0 0 118px;scroll-snap-align:center}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.pc b{font-family:Sora;font-size:15px}.pc span{font-size:14px}.pc small{font-size:12px;color:var(--mut)}
+.pc.past{opacity:.55}.pc.now{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}.pc.sel{background:color-mix(in srgb,var(--mint) 14%,var(--card))}
+.pers{display:grid;gap:6px}
+.per{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.per b{font-family:Sora}.per.now{border-color:var(--mint);box-shadow:inset 4px 0 0 var(--mint)}.per.past{opacity:.55}
+.drcard{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--top);color:#fff;border:0;border-radius:18px;padding:14px;text-align:left;cursor:pointer;font:inherit}.drcard b{display:block;font-size:16px}.drcard small{display:block;color:#cfe0dd;font-size:13px;margin-top:2px}.dri{width:44px;height:44px;border-radius:12px;background:rgba(215,245,140,.15);color:var(--lime);display:grid;place-items:center}.dri svg{width:24px;height:24px}
+.fab{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:21;border:0;border-radius:99px;background:var(--mint);color:#fff;font:700 14px Inter,sans-serif;padding:0 16px 0 12px;min-height:50px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+.fab svg{width:24px;height:24px}.fab.hide{display:none}
+@media(prefers-reduced-motion:no-preference){.fab{animation:fpop .4s ease}@keyframes fpop{from{transform:scale(.6);opacity:0}}}
+.drh{background:var(--top);color:#fff;border-radius:20px;padding:14px}.drh h2{font:800 20px Sora,sans-serif;margin:0;color:#fff}.drh p{margin:4px 0 10px;color:#cfe0dd;font-size:14px}
+.drh select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid #2c6d62;background:#12302b;color:#fff;min-height:44px;width:100%}
+.dchips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.dchips::-webkit-scrollbar{display:none}
+.dchip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.dlog{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.dm{max-width:92%;padding:11px 13px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.dm.me{align-self:flex-end;background:var(--mint);color:#fff;border-bottom-right-radius:6px}
+.dm.dr{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.dm .who{display:block;font-size:12px;font-weight:700;color:var(--mint);margin-bottom:3px}
+.dtools{display:flex;gap:6px;margin-top:8px}.dtools button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.dinp{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;margin-top:12px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.dinp textarea{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;resize:none;padding:8px;min-height:44px;max-height:130px}
+.dinp button{border:0;background:var(--mint);color:#fff;border-radius:14px;padding:0 14px;font-weight:700;min-height:44px;cursor:pointer}.dinp button:disabled{opacity:.5}
+.doff{background:#fff6df;color:#5a4300;border:1px solid #f0d58a;border-radius:14px;padding:12px;font-size:14px;margin-top:10px}
+nav.tab{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tab .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tab button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:12px;font-weight:600;color:var(--mut);min-height:58px}
+nav.tab button[aria-current=page]{color:var(--mint)}
+nav.tab svg{width:24px;height:24px}
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.player{aspect-ratio:16/10;border-radius:16px;background:#0b0f0e;color:#cfd8d6;display:grid;place-items:center;text-align:center;padding:16px;font-size:14px;margin:12px 0}
+.player.vert{aspect-ratio:9/16;max-height:62vh;margin-inline:auto;width:auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .btn{width:100%}
+.meta{font-size:13px;color:var(--mut)}
+.modal{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;overflow:auto}
+.modal.on{display:block}
+.modal .in{max-width:560px;margin:0 auto;padding:28px 18px}
+.opt{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;cursor:pointer}
+.opt b{font:700 17px Sora;display:block}.opt span{font-size:14px;color:var(--mut)}
+.opt:hover{border-color:var(--mint)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;white-space:nowrap}.toast.on{opacity:1}
+.empty{color:var(--mut);font-size:14px;padding:10px 2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(min-width:700px){body{background:light-dark(#e8eeec,#060908)}.app{background:var(--bg);min-height:100vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="lock"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40.52 153.52 533.96 557.96" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F2F2F2"/><stop offset="0.55" stop-color="#C9C9C9"/><stop offset="1" stop-color="#9C9C9C"/></linearGradient></defs><path fill-rule="evenodd" d="M432.12,191.50 L431.75,192.38 L433.25,223.38 L436.00,261.62 L452.62,275.25 L477.38,293.75 L483.62,299.50 L488.25,302.50 L488.88,303.50 L490.62,304.25 L486.75,293.88 L483.88,289.12 L479.75,279.75 L474.00,269.25 L473.62,267.62 L464.62,249.62 L460.00,241.88 L457.75,236.75 L455.25,233.00 L454.62,231.00 L444.75,212.62 L433.12,193.12 L432.75,191.75 Z M372.75,223.50 L373.12,225.12 L377.00,231.50 L382.50,243.12 L390.75,257.88 L400.50,277.38 L408.88,292.50 L410.38,296.25 L411.38,297.25 L426.62,299.38 L444.75,303.12 L463.50,305.75 L470.62,307.38 L484.88,309.62 L487.88,309.50 L480.00,302.50 L447.38,277.25 L438.12,270.88 L427.00,262.25 L424.62,261.00 L403.12,244.25 L390.38,235.12 L383.50,230.88 L374.88,224.25 Z M133.75,295.12 L168.50,315.88 L188.50,326.88 L193.88,330.62 L204.38,336.00 L216.50,343.75 L232.00,352.12 L240.62,357.62 L289.38,385.25 L296.38,389.88 L303.62,393.38 L309.62,397.38 L330.25,408.88 L331.62,408.50 L359.62,371.00 L363.00,365.62 L381.75,340.38 L384.00,336.50 L386.75,333.62 L390.75,328.25 L391.12,327.00 L406.75,306.12 L409.00,302.12 L408.38,301.00 L255.38,296.00 L159.62,294.50 L134.50,294.62 Z M421.00,306.38 L433.00,328.50 L440.25,343.38 L445.75,352.38 L446.12,354.00 L447.00,354.62 L448.62,353.88 L457.50,352.62 L536.38,336.50 L535.25,335.38 L533.00,335.00 L519.75,330.12 L492.12,322.25 L468.75,317.00 L463.12,315.12 L451.75,312.88 L434.12,308.12 L430.50,307.88 L421.50,305.88 Z M413.50,310.25 L412.12,310.50 L412.00,311.38 L409.12,314.50 L403.88,322.62 L400.00,327.38 L390.88,341.50 L387.12,346.12 L379.88,357.38 L375.12,363.62 L372.88,367.62 L368.12,373.62 L359.88,386.50 L355.00,392.62 L338.25,418.62 L331.88,431.38 L327.38,438.50 L326.00,441.88 L317.62,457.00 L312.88,464.50 L307.00,476.25 L297.38,492.75 L294.12,499.00 L294.25,499.88 L351.88,464.12 L353.25,463.75 L373.38,450.88 L385.50,443.88 L395.75,437.00 L397.12,436.62 L411.75,427.75 L416.50,424.00 L417.50,423.88 L424.62,419.00 L427.50,417.75 L455.75,399.50 L455.88,398.12 L455.00,396.75 L454.75,394.88 L451.88,389.62 L450.75,386.00 L445.88,376.62 L445.75,375.38 L436.88,357.38 L436.88,356.50 L426.00,335.25 L418.50,319.00 Z M319.62,414.75 L308.75,416.12 L300.12,418.00 L294.12,418.50 L287.38,420.12 L262.50,424.12 L250.88,426.88 L242.62,428.00 L229.88,431.00 L227.88,431.00 L225.25,432.00 L222.88,432.00 L204.25,436.88 L201.00,437.00 L199.00,437.88 L192.25,439.00 L186.88,440.88 L184.50,441.00 L183.12,441.88 L180.25,442.00 L167.12,445.75 L163.62,446.00 L153.75,449.00 L147.88,450.00 L145.75,451.00 L139.88,452.00 L129.75,455.00 L126.62,455.25 L111.25,460.00 L104.75,461.25 L97.12,463.75 L82.88,467.12 L80.50,468.50 L175.25,472.12 L184.75,472.88 L199.38,472.88 L207.25,473.75 L224.50,474.38 L257.12,454.62 L282.62,438.12 L297.12,429.62 L318.12,415.75 L319.38,415.50 Z M327.62,420.50 L327.12,420.25 L317.25,426.88 L309.50,431.25 L302.25,436.38 L298.62,438.12 L287.50,446.00 L277.75,451.38 L272.88,454.88 L252.50,467.12 L247.38,470.88 L220.38,487.00 L213.38,491.88 L208.75,494.12 L187.38,507.88 L182.62,510.12 L179.25,512.75 L171.62,517.12 L169.50,518.88 L168.12,519.12 L153.25,528.75 L148.50,531.12 L141.75,535.88 L134.75,539.38 L128.38,544.00 L91.62,566.25 L78.25,575.50 L79.12,575.62 L83.88,573.50 L87.75,572.62 L94.12,569.75 L124.12,559.62 L132.62,556.12 L160.00,546.75 L180.38,539.00 L185.88,537.62 L200.12,532.00 L210.62,528.75 L216.75,526.00 L229.25,521.88 L235.62,519.00 L237.50,518.75 L247.50,514.88 L248.62,514.00 L261.38,509.75 L281.25,502.12 L284.75,497.12 L290.25,486.75 L316.50,441.88 Z M282.50,511.25 L278.25,513.25 L264.50,517.75 L246.62,524.50 L237.12,528.88 L232.62,530.12 L231.38,531.12 L222.62,534.12 L217.12,536.88 L210.50,539.00 L205.25,541.50 L204.00,545.75 L203.88,548.38 L203.00,550.38 L202.88,553.12 L202.00,555.00 L202.00,556.88 L201.12,558.88 L201.00,561.50 L200.00,563.75 L200.00,565.50 L198.12,571.75 L197.88,575.12 L197.12,576.50 L196.00,583.50 L194.00,590.62 L192.00,601.75 L190.00,608.25 L188.88,615.50 L180.25,651.88 L180.00,655.25 L177.25,665.75 L177.25,668.88 L176.12,672.25 L176.25,673.75 L191.75,651.25 L207.00,627.38 L213.50,618.62 L216.00,614.12 L230.75,592.38 L244.38,570.62 L260.62,546.38 L267.75,534.50 L271.62,529.25 Z" fill="url(#gb)"/></svg>
+<span class="t"><b>NEW</b><i>GENERAXION</i></span></span>
+      <span class="ac">Academia</span>
+    </div>
+    <button class="hoy" id="hoy" aria-label="Ver calendario Fuxion"></button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="tab" aria-label="Secciones">
+  <div class="in" id="tabs"></div>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="bd" data-close></div>
+  <div class="pn" id="sheetPn"></div>
+</div>
+
+<div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT">
+  <div class="in">
+    <span class="lock" style="color:var(--ink)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40.52 153.52 533.96 557.96" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F2F2F2"/><stop offset="0.55" stop-color="#C9C9C9"/><stop offset="1" stop-color="#9C9C9C"/></linearGradient></defs><path fill-rule="evenodd" d="M432.12,191.50 L431.75,192.38 L433.25,223.38 L436.00,261.62 L452.62,275.25 L477.38,293.75 L483.62,299.50 L488.25,302.50 L488.88,303.50 L490.62,304.25 L486.75,293.88 L483.88,289.12 L479.75,279.75 L474.00,269.25 L473.62,267.62 L464.62,249.62 L460.00,241.88 L457.75,236.75 L455.25,233.00 L454.62,231.00 L444.75,212.62 L433.12,193.12 L432.75,191.75 Z M372.75,223.50 L373.12,225.12 L377.00,231.50 L382.50,243.12 L390.75,257.88 L400.50,277.38 L408.88,292.50 L410.38,296.25 L411.38,297.25 L426.62,299.38 L444.75,303.12 L463.50,305.75 L470.62,307.38 L484.88,309.62 L487.88,309.50 L480.00,302.50 L447.38,277.25 L438.12,270.88 L427.00,262.25 L424.62,261.00 L403.12,244.25 L390.38,235.12 L383.50,230.88 L374.88,224.25 Z M133.75,295.12 L168.50,315.88 L188.50,326.88 L193.88,330.62 L204.38,336.00 L216.50,343.75 L232.00,352.12 L240.62,357.62 L289.38,385.25 L296.38,389.88 L303.62,393.38 L309.62,397.38 L330.25,408.88 L331.62,408.50 L359.62,371.00 L363.00,365.62 L381.75,340.38 L384.00,336.50 L386.75,333.62 L390.75,328.25 L391.12,327.00 L406.75,306.12 L409.00,302.12 L408.38,301.00 L255.38,296.00 L159.62,294.50 L134.50,294.62 Z M421.00,306.38 L433.00,328.50 L440.25,343.38 L445.75,352.38 L446.12,354.00 L447.00,354.62 L448.62,353.88 L457.50,352.62 L536.38,336.50 L535.25,335.38 L533.00,335.00 L519.75,330.12 L492.12,322.25 L468.75,317.00 L463.12,315.12 L451.75,312.88 L434.12,308.12 L430.50,307.88 L421.50,305.88 Z M413.50,310.25 L412.12,310.50 L412.00,311.38 L409.12,314.50 L403.88,322.62 L400.00,327.38 L390.88,341.50 L387.12,346.12 L379.88,357.38 L375.12,363.62 L372.88,367.62 L368.12,373.62 L359.88,386.50 L355.00,392.62 L338.25,418.62 L331.88,431.38 L327.38,438.50 L326.00,441.88 L317.62,457.00 L312.88,464.50 L307.00,476.25 L297.38,492.75 L294.12,499.00 L294.25,499.88 L351.88,464.12 L353.25,463.75 L373.38,450.88 L385.50,443.88 L395.75,437.00 L397.12,436.62 L411.75,427.75 L416.50,424.00 L417.50,423.88 L424.62,419.00 L427.50,417.75 L455.75,399.50 L455.88,398.12 L455.00,396.75 L454.75,394.88 L451.88,389.62 L450.75,386.00 L445.88,376.62 L445.75,375.38 L436.88,357.38 L436.88,356.50 L426.00,335.25 L418.50,319.00 Z M319.62,414.75 L308.75,416.12 L300.12,418.00 L294.12,418.50 L287.38,420.12 L262.50,424.12 L250.88,426.88 L242.62,428.00 L229.88,431.00 L227.88,431.00 L225.25,432.00 L222.88,432.00 L204.25,436.88 L201.00,437.00 L199.00,437.88 L192.25,439.00 L186.88,440.88 L184.50,441.00 L183.12,441.88 L180.25,442.00 L167.12,445.75 L163.62,446.00 L153.75,449.00 L147.88,450.00 L145.75,451.00 L139.88,452.00 L129.75,455.00 L126.62,455.25 L111.25,460.00 L104.75,461.25 L97.12,463.75 L82.88,467.12 L80.50,468.50 L175.25,472.12 L184.75,472.88 L199.38,472.88 L207.25,473.75 L224.50,474.38 L257.12,454.62 L282.62,438.12 L297.12,429.62 L318.12,415.75 L319.38,415.50 Z M327.62,420.50 L327.12,420.25 L317.25,426.88 L309.50,431.25 L302.25,436.38 L298.62,438.12 L287.50,446.00 L277.75,451.38 L272.88,454.88 L252.50,467.12 L247.38,470.88 L220.38,487.00 L213.38,491.88 L208.75,494.12 L187.38,507.88 L182.62,510.12 L179.25,512.75 L171.62,517.12 L169.50,518.88 L168.12,519.12 L153.25,528.75 L148.50,531.12 L141.75,535.88 L134.75,539.38 L128.38,544.00 L91.62,566.25 L78.25,575.50 L79.12,575.62 L83.88,573.50 L87.75,572.62 L94.12,569.75 L124.12,559.62 L132.62,556.12 L160.00,546.75 L180.38,539.00 L185.88,537.62 L200.12,532.00 L210.62,528.75 L216.75,526.00 L229.25,521.88 L235.62,519.00 L237.50,518.75 L247.50,514.88 L248.62,514.00 L261.38,509.75 L281.25,502.12 L284.75,497.12 L290.25,486.75 L316.50,441.88 Z M282.50,511.25 L278.25,513.25 L264.50,517.75 L246.62,524.50 L237.12,528.88 L232.62,530.12 L231.38,531.12 L222.62,534.12 L217.12,536.88 L210.50,539.00 L205.25,541.50 L204.00,545.75 L203.88,548.38 L203.00,550.38 L202.88,553.12 L202.00,555.00 L202.00,556.88 L201.12,558.88 L201.00,561.50 L200.00,563.75 L200.00,565.50 L198.12,571.75 L197.88,575.12 L197.12,576.50 L196.00,583.50 L194.00,590.62 L192.00,601.75 L190.00,608.25 L188.88,615.50 L180.25,651.88 L180.00,655.25 L177.25,665.75 L177.25,668.88 L176.12,672.25 L176.25,673.75 L191.75,651.25 L207.00,627.38 L213.50,618.62 L216.00,614.12 L230.75,592.38 L244.38,570.62 L260.62,546.38 L267.75,534.50 L271.62,529.25 Z" fill="url(#gb)"/></svg>
+</span>
+    <h1 id="wT" style="font-size:30px;margin-top:16px">Bienvenido a la Academia</h1>
+    <p style="color:var(--mut);margin:8px 0 6px">Una pregunta para mostrarte por dónde empezar:</p>
+    <button class="opt" data-start="arr"><b>Recién empiezo</b><span>Te llevo paso a paso desde el inicio.</span></button>
+    <button class="opt" data-start="afi"><b>Ya vendo y quiero sumar socios</b><span>Ya tienes clientes; ahora aprendes a afiliar y ganar con Fast Track.</span></button>
+    <button class="opt" data-start="lid"><b>Ya tengo equipo</b><span>Empiezas en Liderar.</span></button>
+    <p style="color:var(--mut);font-size:13px;margin-top:16px">Puedes cambiarlo cuando quieras. No necesitas cuenta ni contraseña.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PLAN='https://plan-pro123.vercel.app/plan-de-accion/',TOUR='https://claude.ai/artifact/9PTXobqcq3UiFYUYc4Q3Gg',CLI='https://claude.ai/artifact/9jkm4SDBsmwkLiTtCy1Vy8',PRO='https://plan-pro123.vercel.app',AW='https://www.aware-play.com',YA='https://www.youtube.com/@fuxionaware',YB='https://www.youtube.com/@blackdiamond7495';
+/* tipos: v video propio · t tutorial · h herramienta · o oficial/externo · c capacitación · d documento */
+const TY={v:['Video','var(--cV)','play'],t:['Tutorial','var(--cT)','phone'],h:['Herramienta','var(--cH)','tool'],o:['Oficial Fuxion','var(--cD)','star'],c:['Capacitación','var(--cC)','live'],d:['Documento','var(--cD)','doc']};
+/* Catálogo único. Ubicación = BORRADOR para revisar con Johnatan */
+const P={
+ plan:{t:'Mi Plan de Acción',d:'Tu meta, tu historia, tu lista y cómo invitar.',k:'h',u:PLAN,kw:'plan accion lista invitar meta arranque 48 horas'},
+ vplan:{t:'Video guía: Mi Plan de Acción',d:'Cómo armar tu plan, tu lista y tus invitaciones con la herramienta.',k:'v',du:'2:44',mp4:'https://plan-pro123.vercel.app/academia/v/plan-de-accion-guia.mp4',kw:'plan accion arranque explosivo 48 horas inicio'},
+ pao:{t:'Plan de Acción oficial (PDF)',d:'Documento oficial de Fuxion.',k:'d',u:'https://drive.google.com/file/d/1zjYV4l4wtpw_loM_PRLuy6Nwag1hVDsn/view',kw:'plan accion oficial pdf'},
+ o4:{t:'Mis indicadores',d:'Puntos, semanas y quién compró.',k:'t',du:'1:55',yt:'KAc1spqRozU',dr:'1gT-1Cx8yCIitiUdfcilAU9rNx5RRknXj',kw:'indicadores puntos offix induccion'},
+ vpro:{t:'Video: Bonos Pro 1, 2 y 3',d:'Cómo se gana con tus clientes cada periodo.',k:'v',du:'2:01',yt:'XCBpt6ldQFY',dr:'1yc6BbWPV8Nolo3IQ18DXQv4xCoxOD407',kw:'pro bono cliente preferente ganar'},
+ o1:{t:'Tu link de tienda',d:'Dónde está y cómo compartirlo.',k:'t',du:'0:36',yt:'1GIz7uajz38',dr:'1o7-CGsQu4BTBfRhWewen0O37upk7uYum',kw:'tienda link offix vender'},
+ o2:{t:'Afiliar a un cliente preferente',d:'Registro y validación.',k:'t',du:'2:27',yt:'h5g4rKNbz60',dr:'1TqNjjSRpTx0vMA5piibzFfFli7bLtTj9',kw:'cliente preferente afiliar registrar validar offix'},
+ o5:{t:'Aware, PowerLink y Landing',d:'Tus herramientas digitales para vender.',k:'t',du:'2:32',yt:'rxLu5f3cfEU',dr:'1E92jenyAAYWINR4VRdQ-DoM5u54zNQ93',kw:'aware powerlink landing offix vender'},
+ deck:{t:'Cómo invitar: Prospectar y presentar',d:'Taller de la Mesa de Desarrollo.',k:'d',u:'https://drive.google.com/file/d/1tLIoV5a1jIHPlmDBk0zVdoR0s8OygBaM/view',kw:'prospectar presentar invitar taller'},
+ vft:{t:'Bono Fast Track',d:'Qué ganan tú y tu nuevo socio.',k:'v',du:'2:07',yt:'Qkd76ZO9RxA',dr:'1yqkI3fE4jG1x4RhPx_QIrC_JSJpZVsq6',kw:'fast track afiliar socio bono 5x5'},
+ o3:{t:'Afiliar a un socio',d:'Registro manual y Fast Track.',k:'t',du:'2:33',yt:'_ekt7zHZE4o',dr:'1Vwe-MCawSZCsrUNH5-2f734FfMKNAng4',kw:'socio afiliar registrar offix fast track'},
+ acu:{t:'Video de filtro: Acueducto',d:'Para prospectos de negocio, antes de presentar.',k:'o',u:AW+'/acueducto',kw:'acueducto filtro negocio ingreso residual'},
+ info:{t:'Presentación completa',d:'Industria, productos y negocio en un solo link.',k:'o',u:AW+'/info',kw:'presentacion industria productos negocio'},
+ ind:{t:'Presentación 1: Industria',d:'El primer video de la presentación.',k:'v',kw:'presentacion industria'},
+ prd:{t:'Presentación 2: Productos',d:'El producto único que vas a presentar.',k:'v',kw:'presentacion productos'},
+ neg:{t:'Presentación 3: Negocio',d:'Cómo funciona el negocio.',k:'v',kw:'presentacion negocio plan'},
+ seg:{t:'Seguimiento en 3 niveles',d:'Volver a conversar sin perseguir.',k:'v',kw:'seguimiento fidelizar'},
+ hcli:{t:'Todos los tutoriales para clientes (un link)',d:'Una sola página con los 5 videos, para mandarla a tus clientes.',k:'h',u:CLI,kw:'clientes tutoriales todos link general'},
+ hofx:{t:'Todos los tutoriales de Offix (un link)',d:'Una sola página con los 5 tutoriales para socios.',k:'h',u:TOUR,kw:'offix tutoriales todos link general'},
+ c6:{t:'Comprar en tu tienda',d:'Cómo compra tu cliente, paso a paso.',k:'t',du:'1:59',yt:'pd0r9lAbIHo',dr:'18sG5zOXcSxiULwrn8daGap0Ct1Ll5f3L',kw:'cliente comprar tienda pedido'},
+ c7:{t:'Autoenvío',d:'Cómo activa y edita su autoenvío.',k:'t',du:'1:42',yt:'0bR_3cFN_Ew',dr:'1qNA9lEHA32aZbnN4PgkDuzkOAY2nOm4U',kw:'autoenvio cliente recompra'},
+ c8:{t:'Sigue tu pedido',d:'Dónde ver el estado y el courier.',k:'t',du:'1:09',yt:'2QTEqxXBoZE',dr:'1zYgnR5d-09PifhyvjyCRCVuvezBR77-0',kw:'pedido seguimiento courier envio cliente'},
+ c9:{t:'Servicio al cliente',d:'Cómo registrar una consulta.',k:'t',du:'1:00',yt:'acrmoVgZlXQ',dr:'1zyJ5B5w_FHM6xOJ9ubB0ed3W2yrwob0q',kw:'servicio cliente consulta factura soporte'},
+ cg:{t:'Guía completa del cliente',d:'Los 4 tutoriales juntos.',k:'t',du:'5:51',yt:'JPQbsDsKjHg',dr:'1T3L1kXDvO7GPBFMfu0J5ytvQA-dI8zVL',kw:'cliente guia completa'},
+ vlx:{t:'De cero a Leader X',d:'Rango por rango, con ejemplos.',k:'v',du:'5:59',yt:'f4WxM3vHIso',dr:'1JDguZG7xga1vyw-rAX8zpwE2-SUxqYsS',kw:'leader x rangos executive senior team builder liderar'},
+ vrg:{t:'Rangos Fuxion',d:'Qué pide cada rango, hasta Diamond.',k:'v',du:'3:43',yt:'5wFrCx9FMY4',dr:'1vKTvZA7Aa7YHMjwo7jY7TMxg8g-stskl',kw:'rangos diamond leader puntos'},
+ soc:{t:'Socios Clave: enseña el sistema',d:'Acompaña a tus líderes en las 5 conductas, juntos y a medias.',k:'h',kw:'socios clave liderar lideres sistema duplicar'},
+ ya:{t:'YouTube Fuxion Aware',d:'Capacitaciones en vivo y grabadas.',k:'c',u:YA,kw:'aware youtube capacitacion'},
+ yb:{t:'YouTube Black Diamond',d:'Master Sales y Maestría de duplicación.',k:'c',u:YB,kw:'black diamond master sales duplicacion youtube'},
+ drx:{t:'Doctor New Generaxion (IA de productos)',d:'Pregúntale qué recomendar, qué contiene y cuánto cuesta en cada país.',k:'h',kw:'doctor productos ia beneficios precio recomendar nutricion'},
+ pro123:{t:'Página Pro 1, 2, 3 (para explicar en vivo)',d:'Presentación interactiva sin audio, para usarla tú explicando.',k:'h',u:PRO,kw:'pro bono ganar calendario'},
+ mas:{t:'Presentación Master',d:'Presentación oficial de Fuxion.',k:'d',kw:'presentacion master'},
+ esp:{t:'El espejo: 30 personas',d:'Presentación del equipo.',k:'d',u:'https://drive.google.com/file/d/1_8TFIr7bP8SDMIEKXnGxIHX-o9Wy4_G4/view',kw:'espejo 30 personas'},
+ aw:{t:'Material oficial (aware-play)',d:'Descargables y presentaciones de Fuxion.',k:'o',u:AW+'/',kw:'material oficial aware descargables'}
+};
+const CATS=[
+ {id:'arr',t:'Arranque',d:'Tus primeros días',c:'var(--cH)',ic:'path',items:['plan','vplan','o4','pao']},
+ {id:'cli',t:'Para tus clientes',d:'Comprar, autoenvío, pedidos',c:'var(--cT)',ic:'user',items:['hcli','c6','c7','c8','c9','cg']},
+ {id:'ofx',t:'Usa tu Offix',d:'Los 5 tutoriales',c:'var(--cT)',ic:'phone',items:['hofx','o1','o2','o3','o4','o5']},
+ {id:'gan',t:'Cómo ganas',d:'Pro, Fast Track, rangos',c:'var(--cV)',ic:'coin',items:['vpro','vft','vlx','vrg']},
+ {id:'inv',t:'Invita y presenta',d:'Filtro, presentación y seguimiento',c:'var(--cH)',ic:'chat',items:['deck','acu','info','ind','prd','neg','seg']},
+ {id:'lid',t:'Liderar',d:'Socios Clave y capacitaciones',c:'var(--cC)',ic:'live',items:['soc','ya','yb']},
+ {id:'doc',t:'Material a la mano',d:'Para explicar y presentar',c:'var(--cD)',ic:'doc',items:['drx','pro123','pao','mas','esp','aw']}
+];
+const ST=[
+ {k:'arr',n:'▲',t:'Arranque',d:'Tus primeros días',g:'Tu plan listo y agendado con tu patrocinador',s:['plan','vplan','o4','pao'],x:'Es tu inducción. Armas tu plan, conoces tu oficina virtual (Offix) y sabes qué hacer en tus primeras 48 horas.'},
+ {k:'ven',n:'1',t:'Vender',d:'Tu cartera de clientes',g:'Tu Pro 1',s:['vpro','o1','o2','o5','deck','drx'],x:'Consigues tus primeros clientes preferentes. Con 6 clientes de 35 puntos y 500 puntos en el periodo alcanzas el Pro 1.'},
+ {k:'afi',n:'2',t:'Afiliar',d:'Tus primeros socios',g:'Fast Track y Pro 2',s:['vft','o3','deck','acu','info','ind','prd','neg'],x:'Invitas a otras personas a emprender contigo. Cuando un nuevo socio arranca bien, se activa el Fast Track para los dos.'},
+ {k:'fid',n:'3',t:'Fidelizar',d:'Que se queden y recompren',g:'Los mismos clientes cada periodo',s:['seg','hcli','c6','c7','c8','c9','cg'],x:'Cuidas a tus clientes para que vuelvan a comprar cada periodo: autoenvío, seguimiento y buena atención.'},
+ {k:'lid',n:'4',t:'Liderar',d:'Acompaña a tu equipo',g:'De Team Builder a Leader X',s:['vlx'],x:'Acompañas a tus socios para que ellos también vendan y afilien. Aquí empiezas a subir de rango.'},
+ {k:'lil',n:'5',t:'Liderar líderes',d:'Enseña el sistema a tus líderes',g:'Diamond',s:['vrg','soc'],x:'Enseñas el sistema completo a tus líderes, para que ellos formen a otros líderes.'}
+];
+const TOP=['drx','vpro','vft','c7','o2','plan'];
+const IC={doc2:'<path d="M6 3v6a4 4 0 0 0 8 0V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 13v3a5 5 0 0 0 10 0v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/>',play:'<path d="M8 5.5v13l11-6.5Z" fill="currentColor"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/>',tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',live:'<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M6.5 6.5a8 8 0 0 0 0 11M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',doc:'<path d="M7 3h7l4 4v14H7Z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',coin:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6v1.5M12 16.5V18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',chat:'<path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',path:'<circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',lib:'<rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',search:'<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',dl:'<path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',wa:'<path d="M5 19.5 6 16a7.5 7.5 0 1 1 2.8 2.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'};
+const EMB=!/claude/i.test(location.hostname);
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const $=id=>document.getElementById(id);
+let S={done:{},stage:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('ngAcad3')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ngAcad3',JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1900)};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const base=()=>location.href.split('#')[0];
+
+/* Calendario Fuxion en hora Lima (mismo motor que plan-pro123) */
+const INICIO={2026:'2026-01-07'},CIERRES={'2026-44':'2026-11-11'},CONF=[2026];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DSEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DIA=864e5,LIMA=5*36e5,D=(y,m,d)=>new Date(Date.UTC(y,m,d)),pD=t=>{const[a,m,d]=t.split('-').map(Number);return D(a,m-1,d)};
+const add=(d,n)=>new Date(d.getTime()+n*DIA),fmt=d=>d.getUTCDate()+' '+MES[d.getUTCMonth()];
+const fW=y=>{let d=D(y,0,1);while(d.getUTCDay()!==3)d=add(d,1);return d},yS=y=>INICIO[y]?pD(INICIO[y]):fW(y);
+const nT=s=>{let d=add(s,1);while(d.getUTCDay()!==2)d=add(d,1);return d};
+function year(y){const end=add(yS(y+1),-1);let st=yS(y);const w=[];for(let i=1;i<=52;i++){let en=CIERRES[y+'-'+i]?pD(CIERRES[y+'-'+i]):nT(st);if(i===52)en=end;w.push({n:i,st,en});st=add(en,1)}return Array.from({length:13},(_,i)=>({n:i+1,y,w:w.slice(i*4,i*4+4),st:w[i*4].st,en:w[i*4+3].en}))}
+function now(){const t=new Date(Date.now()-LIMA),td=D(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());let y=td.getUTCFullYear();if(td<yS(y))y--;for(const p of year(y))for(let i=0;i<4;i++){const w=p.w[i];if(td>=w.st&&td<=w.en)return{p,i,w,y,left:Date.UTC(p.en.getUTCFullYear(),p.en.getUTCMonth(),p.en.getUTCDate(),23,59,59)+LIMA-Date.now()}}return null}
+const left=L=>{const dd=Math.floor(L/DIA),hh=Math.floor(L%DIA/36e5),mm=Math.floor(L%36e5/6e4);return dd?`${dd} d ${hh} h`:`${hh} h ${mm} min`};
+function renderHoy(){const c=now();if(!c){$('hoy').innerHTML='<b>Calendario Fuxion</b>';return}
+ const tz=new Date().getTimezoneOffset()!==300?`<div class="tz">En tu hora: ${new Date(c.left+Date.now()).toLocaleString('es',{weekday:'long',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:'';
+ const op=R==='calendario',dl=Math.floor(c.left/DIA);$('hoy').setAttribute('aria-expanded',op);$('hoy').innerHTML=`<span class="h1"><b>El Periodo ${c.p.n} cierra en <em>${dl>1?dl+' días':left(c.left)}</em></b><span class="chev" aria-hidden="true">${op?'▴':'▾'}</span></span><span class="h2">${DSEM[c.p.en.getUTCDay()][0].toUpperCase()+DSEM[c.p.en.getUTCDay()].slice(1)} ${c.p.en.getUTCDate()} de ${MESL[c.p.en.getUTCMonth()]}, 23:59 (hora Lima)</span><span class="clbl">Todo periodo tiene 4 semanas. Las del Periodo ${c.p.n}:</span><span class="cells">${c.p.w.map((w,k)=>`<span class="cell ${k<c.i?'p':k===c.i?'n':''}">Semana ${w.n}<small>${k<c.i?'✓ cerró':(k===3?'🏁 cierra':'cierra')} ${fmt(w.en)}</small></span>`).join('')}</span>`}
+let PREV='inicio';$('hoy').onclick=()=>{if(R==='calendario'){go(PREV)}else{PREV=R;CY=null;CP=null;go('calendario')}};
+
+/* Piezas */
+function row(id){const p=P[id],[ty,col,ic]=TY[p.k];return`<button class="item ${S.done[id]?'done':''}" data-p="${id}"><span class="ic" style="background:${col}">${svg(ic)}</span><span><b>${p.t}</b><span>${ty} · ${p.d}</span></span><span class="du">${p.du||''}</span></button>`}
+function bindRows(root){root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>b.dataset.p==='drx'?go('productos'):openSheet(b.dataset.p))}
+function openSheet(id){const p=P[id];if(!p)return;const[ty,col]=TY[p.k],isVid=p.k==='v'||p.k==='t',share=base()+'#'+id,wa='https://wa.me/?text='+encodeURIComponent(p.t+' · Academia New Generaxion: '+share);
+ $('sheetPn').innerHTML=`<div class="grab"></div><span class="meta" style="color:${col};font-weight:700">${ty}${p.du?' · '+p.du:''}</span><h2 id="shT" style="font-size:22px;margin-top:4px">${p.t}</h2><p class="meta" style="margin:4px 0 0">${p.d}</p>
+ ${p.mp4&&!p.yt&&EMB?`<div class="player vert" style="padding:0;overflow:hidden"><video src="${p.mp4}" controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video></div>`:''}${p.yt&&EMB?`<div class="player vert" style="padding:0;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0&playsinline=1" title="${p.t}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<div style="height:12px"></div>`}
+ <div class="acts">${p.mp4&&!p.yt?`<a class="btn" href="${p.mp4}" target="_blank" rel="noopener">${svg('play')}${EMB?'Abrir aparte':'Ver'}</a><a class="btn ghost" href="${p.mp4}" target="_blank" rel="noopener" download>${svg('dl')}Descargar</a>`:p.yt?`<a class="btn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">${svg('play')}${EMB?'Abrir en YouTube':'Ver'}</a><a class="btn ghost" href="https://drive.google.com/uc?export=download&id=${p.dr}" target="_blank" rel="noopener">${svg('dl')}Descargar</a>`:p.u?`<a class="btn" href="${p.u}" target="_blank" rel="noopener" style="grid-column:1/-1">${svg('ext')}Abrir</a>`:`<button class="btn ghost" disabled style="grid-column:1/-1">Disponible muy pronto</button>`}
+ <button class="btn ghost" id="cp">${svg('link')}Copiar link</button><a class="btn ghost" href="${wa}" target="_blank" rel="noopener">${svg('wa')}WhatsApp</a></div>
+ <button class="btn ghost" id="mk" style="width:100%;margin-top:8px">${S.done[id]?'✓ Hecho · tocar para desmarcar':'Marcar como hecho'}</button>
+ `;
+ $('sheet').classList.add('on');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(share);toast('Link copiado')}catch(e){toast('No se pudo copiar')}};
+ $('mk').onclick=()=>{S.done[id]=!S.done[id];save();closeSheet();render();toast(S.done[id]?'Marcado como hecho':'Desmarcado')}}
+function closeSheet(){$('sheet').classList.remove('on')}
+$('sheet').querySelector('[data-close]').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* Vistas */
+const stageIdx=()=>Math.max(0,ST.findIndex(s=>s.k===S.stage));
+function nextStep(){for(const s of ST.slice(stageIdx()))for(const id of s.s)if(!S.done[id])return{s,id};return null}
+function vInicio(){const n=nextStep(),st=ST[stageIdx()],dn=st.s.filter(i=>S.done[i]).length;
+ return`<div class="sec"><div class="next"><small>Tu siguiente paso · ${n?n.s.t:'¡Al día!'}</small><strong>${n?P[n.id].t:'Sigue con tu lista e invitaciones'}</strong>${n?`<button class="btn" data-p="${n.id}">Abrir</button>`:''}</div></div>
+ <div class="sec"><div class="doors">
+  <button class="door" data-go="camino"><span><span class="ic" style="background:var(--lime);color:#06302b">${svg('path')}</span><b>Sigue tu camino</b></span><span>Estás en ${st.t} · ${dn} de ${st.s.length}<span class="prog" style="display:block"><i style="width:${Math.round(dn/st.s.length*100)}%"></i></span></span></button>
+  <button class="door" data-go="biblioteca"><span><span class="ic" style="background:var(--mint);color:#fff">${svg('lib')}</span><b>Encuentra lo que necesitas</b></span><span>Videos, tutoriales y herramientas</span></button>
+ </div></div>
+ <div class="sec"><button class="drcard" data-go="productos"><span class="dri">${svg('doc2')}</span><span><b>Pregúntale al Doctor New Generaxion</b><small>Qué recomendar, qué contiene y cuánto cuesta cada producto</small></span><span aria-hidden="true">›</span></button></div>
+ <div class="sec"><label class="search" for="qh">${svg('search')}<input id="qh" type="search" placeholder="Busca: autoenvío, fast track, rangos…" autocomplete="off"></label></div>
+ <div class="sec"><div class="sh"><h2>Lo más usado</h2></div><div class="list">${TOP.map(row).join('')}</div></div>`}
+let SEL=null;
+function vCamino(){const cur=stageIdx(),i=SEL==null?cur:SEL,s=ST[i],dn=x=>x.s.filter(y=>S.done[y]).length;
+ return`<div class="sec"><div class="sh"><h2>Tu camino</h2></div><p class="meta" style="margin:-4px 0 10px">Tu negocio crece en 6 etapas. Toca una para ver de qué se trata y qué ver, en orden.</p>
+ <div class="track" id="track">${ST.map((x,j)=>{const d=dn(x),full=d===x.s.length;return`<button class="node ${j===cur?'cur':''} ${full?'ok':''}" aria-current="${j===i}" data-sel="${j}"><span class="num">${full?'✓':x.n}</span><b>${x.t}</b><span class="bar"><i style="width:${Math.round(d/x.s.length*100)}%"></i></span><small>${d} de ${x.s.length}</small></button>`}).join('')}</div>
+ <div class="panel" id="panel"><span class="meta">Etapa ${i===0?'inicial':i+' de 5'}${i===cur?' · 📍 aquí estás':''}</span><h3>${s.t}</h3><p class="ex">${s.x}</p>
+ <div class="lbl">Tu meta</div><div class="goal">${s.g}</div>
+ <div class="lbl">Qué ver, en orden</div>
+ ${s.s.map((id,k)=>{const p=P[id];return`<div class="step"><button class="ck" aria-pressed="${!!S.done[id]}" aria-label="Hecho: ${p.t}" data-ck="${id}">${S.done[id]?'✓':k+1}</button><div><b>${p.t}</b><span>${TY[p.k][0]}${p.du?' · '+p.du:''} · ${p.d}</span><br><button class="open" data-p="${id}">Abrir →</button></div></div>`}).join('')}
+ ${i===cur?'':`<button class="btn ghost" data-here="${s.k}" style="width:100%;margin-top:10px">Estoy en esta etapa</button>`}
+ <div class="pnav"><button class="btn ghost" data-mv="-1" ${i===0?'disabled':''}>‹ Anterior</button><button class="btn" data-mv="1" ${i===ST.length-1?'disabled':''}>Siguiente ›</button></div></div></div>`}
+function vBiblio(cat){if(cat){const c=CATS.find(x=>x.id===cat);return`<div class="sec"><button class="back" data-go="biblioteca">‹ Biblioteca</button><div class="sh"><h2>${c.t}</h2></div><div class="list">${c.items.map(row).join('')}</div></div>`}
+ return`<div class="sec"><div class="sh"><h2>Biblioteca</h2></div><label class="search" for="q">${svg('search')}<input id="q" type="search" placeholder="Busca: autoenvío, fast track, rangos…" autocomplete="off"></label></div>
+ <div class="sec" id="res"></div>
+ <div class="sec" id="catsW"><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c.id}"><span class="ic" style="background:${c.c}">${svg(c.ic)}</span><b>${c.t}</b><span>${c.d} · ${c.items.length}</span></button>`).join('')}</div></div>`}
+let CY=null,CP=null;
+function vCal(){const c=now();const y=CY||(c?c.y:2026),ps=year(y);const P0=CP?ps[CP-1]:(c&&c.y===y?c.p:ps[0]);const cur=!!c&&c.y===y&&c.p.n===P0.n;
+ const tdy=new Date(Date.now()-LIMA),td=D(tdy.getUTCFullYear(),tdy.getUTCMonth(),tdy.getUTCDate());
+ const pct=w=>td>w.en?100:td<w.st?0:Math.round(((td-w.st)/DIA+.5)/((w.en-w.st)/DIA+1)*100);
+ const dotPos=cur?((c.i+pct(c.w)/100)/4*100):null;
+ return`<div class="sec"><div class="sh"><h2>Calendario Fuxion</h2><span class="yn"><button class="ybt" id="yp" aria-label="Año anterior">‹</button><b>${y}</b><button class="ybt" id="yx" aria-label="Año siguiente">›</button></span></div>
+ <p class="meta" style="margin:-4px 0 10px">Así se cuenta el tiempo en Fuxion, en 3 pasos:</p>
+ <div class="how" style="margin-bottom:14px">
+  <div class="hw"><span class="n">1</span><div><b>Una semana Fuxion va de miércoles a martes</b><div class="eq"><span class="ch">Mié</span><span class="ar">→</span><span class="ch">Jue</span><span class="ch">Vie</span><span class="ch">Sáb</span><span class="ch">Dom</span><span class="ch">Lun</span><span class="ar">→</span><span class="ch hl">Mar 23:59</span></div><span>Termina el martes a las 23:59, hora de Lima, en todos los países.</span></div></div>
+  <div class="hw"><span class="n">2</span><div><b>4 semanas forman 1 periodo</b><div class="eq"><span class="ch">Sem</span><span class="ch">Sem</span><span class="ch">Sem</span><span class="ch">Sem</span><span class="ar">=</span><span class="ch hl">1 periodo</span></div><span>El periodo es lo que importa: tus bonos Pro 1, 2 y 3 se califican con lo que se compra en esas 4 semanas. Cuando cierra, los puntos vuelven a cero.</span></div></div>
+  <div class="hw"><span class="n">3</span><div><b>13 periodos forman 1 año</b><div class="eq"><span class="ch">P1</span><span class="ch">P2</span><span class="ar">…</span><span class="ch">P13</span><span class="ar">=</span><span class="ch hl">1 año</span></div><span>Por eso las semanas del año van de la 1 a la 52, y cada periodo agrupa 4 de ellas.</span></div></div>
+ </div>
+ <div class="sh"><h2>¿Dónde estamos hoy?</h2></div>
+ <div class="calhero"><small>${cur?'Hoy estamos en':'Estás viendo'}</small>
+ <div class="ch-big">${cur?`Semana ${c.w.n} <span>(${c.i+1} de 4) del Periodo ${P0.n}</span>`:`Periodo ${P0.n}`}</div>
+ <div class="ch-rng">El periodo va del ${DSEM[P0.st.getUTCDay()]} ${fmt(P0.st)} al ${DSEM[P0.en.getUTCDay()]} ${fmt(P0.en)}.</div>
+ <div class="tl">${P0.w.map((w,i)=>`<div class="sg"><i style="width:${cur?pct(w):(c&&(P0.y<c.y||(P0.y===c.y&&P0.n<c.p.n))?100:0)}%"></i></div>`).join('')}${cur?`<span class="dot" style="left:${dotPos}%" aria-label="Hoy"></span>`:''}</div>
+ <div class="tll">${P0.w.map((w,i)=>{const nd=Math.round((w.en-w.st)/DIA)+1;return`<div class="${cur&&i===c.i?'now':''}"><b>Semana ${w.n}${cur&&i===c.i?' · hoy':''}</b>${fmt(w.st)} – ${fmt(w.en)}${nd!==7?`<br>${nd} días*`:''}</div>`}).join('')}</div>${P0.w.some(w=>Math.round((w.en-w.st)/DIA)+1!==7)?'<div class="ch-rng" style="font-size:12.5px;margin-top:6px">* Semana especial: Fuxion movió un cierre por un evento, por eso esta semana no tiene 7 días.</div>':''}
+ ${cur?`<div class="ch-cd">⏳ Faltan ${left(c.left)} para que cierre el Periodo ${P0.n}</div><div class="ch-rng">Cierra el ${DSEM[P0.en.getUTCDay()]} ${fmt(P0.en)} a las 23:59, hora Lima.</div>`:''}</div></div>
+  <div class="hw"><span class="n">4</span><div><b>Un periodo son 4 semanas</b><span>Es tu ventana para calificar los bonos Pro 1, 2 y 3. Lo que tú y tus clientes compran dentro del periodo suma para ese periodo.</span></div></div>
+  <div class="hw"><span class="n">⏳</span><div><b>El cierre es el último martes, 23:59</b><span>Después del cierre empieza un periodo nuevo y los puntos vuelven a contar desde cero.</span></div></div>
+  <div class="hw"><span class="n">13</span><div><b>13 periodos al año</b><span>El año Fuxion empieza el primer miércoles de enero. A veces Fuxion mueve un cierre por un evento: aquí lo verás actualizado.</span></div></div>
+ </div></div>
+ <div class="sec"><div class="sh"><h2>Los 13 periodos de ${y}</h2></div><p class="meta" style="margin:-4px 0 8px">Desliza y toca un periodo para ver sus semanas arriba.${CONF.includes(y)?'':' Fechas proyectadas: Fuxion puede ajustar algún cierre.'}</p>
+ <div class="prow" id="prow">${ps.map(p=>{const st=c?((p.y<c.y)||(p.y===c.y&&p.n<c.p.n)?'past':(p.y===c.y&&p.n===c.p.n)?'now':''):'';return`<button class="pc ${st} ${P0.n===p.n?'sel':''}" data-per="${p.n}"><b>Periodo ${p.n}</b><span>${fmt(p.st)} – ${fmt(p.en)}</span><span>Semanas ${p.w[0].n}–${p.w[3].n}</span><small>${st==='now'?'actual':st==='past'?'cerrado':'próximo'}</small></button>`}).join('')}</div></div>`}
+function bindCal(){const c=now();const yp=$('yp');if(!yp)return;yp.onclick=()=>{CY=(CY||(c?c.y:2026))-1;CP=null;render()};$('yx').onclick=()=>{CY=(CY||(c?c.y:2026))+1;CP=null;render()};
+ document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{const n=+b.dataset.per;CP=(CP===n)?null:n;render();scrollTo({top:0,behavior:'smooth'})});
+ const pr=$('prow');if(pr){const a=pr.querySelector('.sel')||pr.querySelector('.now');if(a)pr.scrollLeft=a.offsetLeft-pr.clientWidth/2+a.clientWidth/2}}
+function search(q){const n=norm(q.trim());if(!n)return null;return Object.keys(P).filter(id=>norm(P[id].t+' '+P[id].d+' '+P[id].kw+' '+TY[P[id].k][0]).includes(n))}
+
+
+/* Doctor New Generaxion (IA de productos) */
+const API=EMB?'/api/invitacion':null;const PCOD={'Perú':'PE','Argentina':'AR','Austria':'AT','Bolivia':'BO','Brasil':'BR','Chile':'CL','Colombia':'CO','Costa Rica':'CR','Ecuador':'EC','España':'ES','Estados Unidos':'US','Guatemala':'GT','Irlanda':'IE','Panamá':'PA'};
+const DR={cat:null,hist:[],msgs:[],busy:false,sample:null,pais:''};
+try{DR.pais=localStorage.getItem('drPais')||''}catch(e){}
+(async()=>{try{DR.sample=await window.claude?.use?.('sample')}catch(e){DR.sample=null}if(R==='productos')render()})();
+const loadCat=()=>DR.cat?Promise.resolve(DR.cat):fetch('catalogos.json').then(r=>r.json()).then(d=>{DR.cat=d;if(R==='productos')render();return d}).catch(()=>({}));
+const dfmt=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const DCH=['Mi cliente quiere bajar de peso','¿Qué contiene Prunex1 y para qué sirve?','¿Qué productos ayudan con la energía?','Precio de Vita Xtra T+','¿Qué productos hay en este país?','Arma un mensaje de WhatsApp para recomendar Flora Liv'];
+let KB=null;const loadKB=()=>KB?Promise.resolve(KB):fetch('conocimiento.md').then(r=>r.text()).then(t=>KB=t).catch(()=>'');
+const DTOOLS=[
+ {name:'capacitaciones',description:'Devuelve la base de conocimiento de las capacitaciones Fuxion: Sistema Base, cómo se toma cada producto (caliente o frío, horario), combinaciones recomendadas por objetivo, cómo se elaboran los productos, patentes, seguridad, mitos y verdades.',inputSchema:{type:'object',properties:{}},execute:async()=>({texto:await loadKB()})},
+ {name:'catalogo_pais',description:'Devuelve el texto completo del catálogo oficial Fuxion de un país (productos, ingredientes, beneficios, presentación y precio en moneda local).',inputSchema:{type:'object',properties:{pais:{type:'string'}},required:['pais']},
+  execute:async({pais})=>{const c=await loadCat();const k=Object.keys(c).find(x=>norm(x)===norm(pais||''));if(!k)return{error:'No hay catálogo cargado para '+pais+'. Disponibles: '+Object.keys(c).join(', ')};return{pais:k,texto:c[k]}}},
+ {name:'buscar_producto',description:'Busca un producto o palabra en los catálogos de todos los países y devuelve en qué países aparece, con un fragmento de cada uno.',inputSchema:{type:'object',properties:{texto:{type:'string'}},required:['texto']},
+  execute:async({texto})=>{const c=await loadCat();const q=norm(texto||'');const r=[];for(const[k,t]of Object.entries(c)){const i=norm(t).indexOf(q);if(i>=0)r.push({pais:k,fragmento:t.slice(Math.max(0,i-200),i+900)})}return r.length?r:{resultado:'No aparece en ningún catálogo cargado'}}},
+ {name:'buscar_en_academia',description:'Busca videos, tutoriales y herramientas de la Academia New Generaxion (por ejemplo autoenvío, afiliar, fast track) y devuelve su título y etapa.',inputSchema:{type:'object',properties:{texto:{type:'string'}},required:['texto']},
+  execute:({texto})=>{const r=search(texto||'')||[];return r.slice(0,6).map(id=>({titulo:P[id].t,tipo:TY[P[id].k][0],descripcion:P[id].d,etapas:ST.filter(s=>s.s.includes(id)).map(s=>s.t)}))}}
+];
+const DSYS=`Eres el "Doctor New Generaxion": asesor de productos Fuxion dentro de la Academia New Generaxion, para los socios del equipo. Hablas en español claro, cálido y breve (unas 180 palabras como máximo salvo que pidan más), como un nutricionista que orienta.
+REGLAS:
+1. Tu tema son los productos Fuxion. Si preguntan dónde está algo de la academia, usa buscar_en_academia y di en qué sección está. Para otros temas, di amablemente que ayudas con productos y con la academia.
+2. Usa SOLO la información de los catálogos, que obtienes con las herramientas. Antes de dar precios, ingredientes, presentación o disponibilidad, consulta el catálogo del país. Nunca inventes precios, ingredientes, dosis ni productos.
+3. Disponibilidad entre países: cada país tiene su propio catálogo y no todos tienen los mismos productos ni los mismos nombres (por ejemplo, Beauty-In se llama Cool Age en Colombia; Gano Cappuccino y Ganomás son la misma línea). Antes de recomendar, revisa el catálogo del país del cliente. Si el producto no está ahí, dilo con naturalidad y ofrece el equivalente de la misma línea que sí esté en ese país. Si el socio está en un país y el cliente en otro, guíate por el país del cliente. Si te preguntan en qué países está un producto, usa buscar_producto.
+4. Precios: tal como figuran en el catálogo de ese país, con su moneda; aclara que es precio de catálogo y que lo confirme en su Offix.
+5. Trasfondo (no lo recites, úsalo para razonar): los productos son alimentos funcionales hechos con procesos físicos, sin químicos. Al responder horarios, da directamente el horario recomendado para la mejor eficacia y su porqué fisiológico; solo si el cliente no puede en ese horario, tranquilízalo diciendo que, al ser alimento, lo importante es tomarlo a diario. Si preguntan cómo se hacen o por qué no tienen químicos, explica la cadena de elaboración. Para cómo y cuándo tomar cada producto (modo de uso oficial: agua fría o caliente, cantidad de sticks y horario), combinaciones por objetivo, si es complemento o suplemento, combinaciones por objetivo, cómo se elaboran, patentes, seguridad o mitos, usa la herramienta capacitaciones. Si algo (por ejemplo una dosis exacta) no está ahí ni en el catálogo, no lo inventes: di que revise la etiqueta.
+6. Enfoque positivo: habla de los beneficios, de lo bueno de cada producto y de cómo encaja con lo que busca el cliente, con entusiasmo y seguridad. No agregues advertencias, contraindicaciones ni limitaciones por defecto. Describe los beneficios como "ayuda a", "favorece", "contribuye a", tal como el catálogo; no digas que un producto cura o trata una enfermedad. Solo si el socio menciona que el cliente está embarazada o lactando, toma medicamentos o tiene una enfermedad diagnosticada, agrega al final UNA línea corta y amable: que lo comente con su médico.
+7. Para recomendar ante una afección o necesidad: piensa como nutricionista. Identifica qué sistema del cuerpo está involucrado (digestivo, hígado, riñón, defensas, energía, peso, articulaciones, piel, hormonal, mente/sueño, deporte) y arma un COMBO: la base que casi siempre va (Flora Liv; Prunex1 o Liquid Fiber según la persona), una proteína, un revitalizador y 1 o 2 potenciadores específicos para esa afección, según las combinaciones de las capacitaciones. Para cada producto: por qué ayuda en ese caso, basándote primero en lo que dice su descripción en el catálogo oficial (lo que solo dice una capacitación preséntalo como "en las capacitaciones también lo recomiendan para…", nunca como beneficio oficial), cómo y cuándo tomarlo (modo de uso oficial) y precio en el país del cliente. Usa la lógica del Sistema Base de las capacitaciones (limpia, regenera, revitaliza + potenciador según el objetivo). Propone de 1 a 4 productos que estén en el catálogo de su país, una línea de por qué cada uno, cómo se toma si la capacitación lo dice, y su precio.
+8. Si piden un mensaje para el cliente, escríbelo listo para WhatsApp, cercano, entusiasta y enfocado en los beneficios (sin prometer curas ni resultados garantizados).
+9. Usa **negritas** solo para nombres de productos. No uses tablas.`;
+function vDoctor(){loadCat();const ks=DR.cat?Object.keys(DR.cat):[];
+ return`<div class="sec"><div class="drh"><h2>Doctor New Generaxion</h2><p>Pregúntale qué recomendar, qué contiene cada producto y cuánto cuesta en el país de tu cliente.</p>
+ <select id="dpais" aria-label="País de tu cliente"><option value="">País de tu cliente…</option>${ks.map(k=>`<option ${k===DR.pais?'selected':''}>${k}</option>`).join('')}</select></div>
+ ${DR.sample||API?'':'<div class="doff">El Doctor responde cuando la academia se abre dentro de Claude. Muy pronto funcionará para todo el equipo desde el link de la academia.</div>'}
+ <div class="dchips">${DCH.map(c=>`<button class="dchip" type="button">${c}</button>`).join('')}</div>
+ <div class="dlog" id="dlog">${DR.msgs.length?DR.msgs.map((m,i)=>m.me?`<div class="dm me">${dfmt(m.t)}</div>`:`<div class="dm dr"><span class="who">Doctor New Generaxion</span><span class="tx">${dfmt(m.t)}</span>${m.done?`<div class="dtools"><button type="button" data-dc="${i}">Copiar</button><button type="button" data-dw="${i}">WhatsApp</button></div>`:''}</div>`).join(''):'<div class="dm dr"><span class="who">Doctor New Generaxion</span>Cuéntame el caso como me lo contarías por WhatsApp: qué necesita tu cliente y en qué país está. Te digo qué productos le van mejor, qué contienen y cuánto cuestan en su país.</div>'}</div>
+ <form class="dinp" id="dform"><textarea id="dq" rows="1" placeholder="Ej.: mi clienta en Ecuador quiere bajar de peso" aria-label="Pregunta al Doctor"></textarea><button id="dgo" ${DR.busy?'disabled':''}>Enviar</button></form>
+ <p class="meta" style="margin-top:8px">Precios del catálogo oficial de cada país; confírmalos en tu Offix.</p></div>`}
+async function dAsk(q){q=(q||'').trim();if(!q||DR.busy)return;
+ if(!DR.sample&&API){if(!DR.pais){toast('Elige primero el país de tu cliente');return}
+  DR.busy=true;DR.msgs.push({me:1,t:q});const m={t:'Revisando el catálogo…'};DR.msgs.push(m);render();
+  try{const hist=DR.msgs.slice(0,-2).slice(-6).map(x=>({r:x.me?'u':'a',t:x.t}));
+   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modo:'productos',pais:PCOD[DR.pais]||'PE',q,hist})});
+   const j=await r.json().catch(()=>({}));m.t=r.ok&&j.respuesta?j.respuesta:(r.status===429?'Llegaste al límite de consultas de hoy. Vuelve mañana.':'No pude responder ahora. Intenta de nuevo en un momento.');if(r.ok)m.done=1}
+  catch(e){m.t='Sin conexión. Intenta de nuevo.'}
+  DR.busy=false;if(R==='productos'){render();const l=$('dlog');if(l)l.lastElementChild.scrollIntoView({block:'end',behavior:'smooth'})}return}
+ if(!DR.sample){toast('El Doctor responde dentro de Claude');return}
+ DR.busy=true;DR.msgs.push({me:1,t:q});const ctx=DR.pais?`(País del cliente: ${DR.pais})\n`:'(País del cliente: no indicado; pregúntalo si hace falta)\n';
+ DR.hist.push({role:'user',content:ctx+q});const m={t:'Revisando el catálogo…'};DR.msgs.push(m);render();
+ try{const r=await DR.sample([{role:'user',content:DSYS+'\n\n---\nConversación con el socio a continuación.'},{role:'assistant',content:'Entendido, listo para ayudar.'},...DR.hist],{tools:DTOOLS,cache:false,onText:({text})=>{m.t=text;const l=document.querySelectorAll('#dlog .tx');if(l.length)l[l.length-1].innerHTML=dfmt(text)}});
+  m.t=r.text;m.done=1;DR.hist.push({role:'assistant',content:r.text})}
+ catch(e){m.t=e&&e.code==='rate_limited'?'Hay muchas consultas ahora. Intenta en un minuto.':e&&e.code==='not_granted'?'No se dio permiso para usar la IA.':'No pude responder. Intenta de nuevo.';DR.hist.pop()}
+ DR.busy=false;if(R==='productos'){render();const l=$('dlog');if(l)l.lastElementChild.scrollIntoView({block:'end',behavior:'smooth'})}}
+function bindDoctor(){const f=$('dform');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const q=$('dq').value;$('dq').value='';dAsk(q)};
+ $('dq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}};
+ $('dq').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(130,e.target.scrollHeight)+'px'};
+ $('dpais').onchange=e=>{DR.pais=e.target.value;try{localStorage.setItem('drPais',DR.pais)}catch(x){}};
+ document.querySelectorAll('.dchip').forEach(b=>b.onclick=()=>dAsk(b.textContent));
+ document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(DR.msgs[+b.dataset.dc].t);toast('Copiado')}catch(e){toast('No se pudo copiar')}});
+ document.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(DR.msgs[+b.dataset.dw].t.replace(/\*\*/g,'*'));a.target='_blank';a.rel='noopener';a.click()})}
+
+
+const TABS=[['inicio','Inicio','home'],['camino','Camino','path'],['productos','Doctor IA','doc2'],['biblioteca','Biblioteca','lib'],['calendario','Calendario','cal']];
+let R='inicio',CAT=null;
+function go(r,cat){R=r;CAT=cat||null;history.replaceState(null,'','#'+(cat?'cat-'+cat:r));render();scrollTo(0,0)}
+function render(){try{renderHoy()}catch(e){}$('tabs').innerHTML=TABS.map(([k,t,i])=>`<button ${R===k?'aria-current="page"':''} data-go="${k}">${svg(i)}${t}</button>`).join('');
+ const v=$('view');v.innerHTML=R==='productos'?vDoctor():R==='camino'?vCamino():R==='biblioteca'?vBiblio(CAT):R==='calendario'?vCal():vInicio();
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ bindRows(v);
+ v.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>go('biblioteca',b.dataset.cat));
+ v.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.sel;render()});
+ v.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{SEL=Math.min(ST.length-1,Math.max(0,(SEL==null?stageIdx():SEL)+ +b.dataset.mv));render()});
+ const tr=$('track');if(tr){const a=tr.querySelector('[aria-current=true]');if(a)tr.scrollLeft=a.offsetLeft-tr.clientWidth/2+a.clientWidth/2;tr.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){SEL=Math.min(ST.length-1,Math.max(0,(SEL==null?stageIdx():SEL)+(e.key==='ArrowRight'?1:-1)));render();$('track').querySelector('[aria-current=true]').focus()}}}
+ v.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const id=b.dataset.ck;S.done[id]=!S.done[id];save();render()});
+ bindDoctor();bindCal();v.querySelectorAll('[data-here]').forEach(b=>b.onclick=()=>{S.stage=b.dataset.here;SEL=null;save();render();toast('Listo: '+ST.find(x=>x.k===S.stage).t)});
+ const qh=$('qh');if(qh)qh.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=qh.value;go('biblioteca');const qq=$('q');qq.value=q;qq.dispatchEvent(new Event('input'))}});
+ if(qh)qh.addEventListener('input',()=>{if(qh.value.length>=2){const q=qh.value;go('biblioteca');const qq=$('q');qq.value=q;qq.focus();qq.dispatchEvent(new Event('input'))}});
+ const q=$('q');if(q)q.oninput=()=>{const r=search(q.value);$('catsW').style.display=r?'none':'';$('res').innerHTML=r?(r.length?`<div class="list">${r.map(row).join('')}</div>`:'<p class="empty">No encontramos eso. Prueba con otra palabra o revisa las categorías.</p>'):'';bindRows($('res'))}}
+function fromHash(){const h=location.hash.slice(1);if(P[h]){R='inicio';render();openSheet(h);return}if(h.startsWith('cat-')){R='biblioteca';CAT=h.slice(4)}else if(TABS.some(t=>t[0]===h)){R=h;CAT=null}render()}
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{S.stage=b.dataset.start;save();$('welcome').classList.remove('on');go('inicio');toast('Listo, empiezas en '+ST.find(x=>x.k===S.stage).t)});
+if(!S.stage){S.stage='arr';save()}
+renderHoy();setInterval(renderHoy,60000);fromHash();
+}
+</script>
+</body>
+</html>

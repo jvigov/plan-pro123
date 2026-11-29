@@ -25,3 +25,4 @@ Cómo usar la sección de productos:
 `;
 module.exports = (pais) => { const k = C[pais] ? pais : "PE"; return { codigo: k, nombre: NOMBRES[k], texto: `\n\n# PAÍS DEL SOCIO: ${NOMBRES[k]}` + REGLAS + "\n" + C[k]() }; };
 module.exports.NOMBRES = NOMBRES;
+module.exports.crudo = (pais) => { const k = C[pais] ? pais : "PE"; return { codigo: k, nombre: NOMBRES[k], texto: C[k]() }; };
