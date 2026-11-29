@@ -209,13 +209,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <script>
 {
-const PLAN='https://plan-pro123.vercel.app/plan-de-accion/',TOUR='https://claude.ai/artifact/9PTXobqcq3UiFYUYc4Q3Gg',CLI='https://claude.ai/artifact/9jkm4SDBsmwkLiTtCy1Vy8',PRO='https://plan-pro123.vercel.app',AW='https://www.aware-play.com',YA='https://www.youtube.com/@fuxionaware',YB='https://www.youtube.com/@blackdiamond7495';
+const PLAN='https://new-generaxion.vercel.app/plan-de-accion/',TOUR='https://new-generaxion.vercel.app/offix/',CLI='https://new-generaxion.vercel.app/clientes/',PRO='https://plan-pro123.vercel.app',AW='https://www.aware-play.com',YA='https://www.youtube.com/@fuxionaware',YB='https://www.youtube.com/@blackdiamond7495';
 /* tipos: v video propio · t tutorial · h herramienta · o oficial/externo · c capacitación · d documento */
 const TY={v:['Video','var(--cV)','play'],t:['Tutorial','var(--cT)','phone'],h:['Herramienta','var(--cH)','tool'],o:['Oficial Fuxion','var(--cD)','star'],c:['Capacitación','var(--cC)','live'],d:['Documento','var(--cD)','doc']};
 /* Catálogo único. Ubicación = BORRADOR para revisar con Johnatan */
 const P={
  plan:{t:'Mi Plan de Acción',d:'Tu meta, tu historia, tu lista y cómo invitar.',k:'h',u:PLAN,kw:'plan accion lista invitar meta arranque 48 horas'},
- vplan:{t:'Video guía: Mi Plan de Acción',d:'Cómo armar tu plan, tu lista y tus invitaciones con la herramienta.',k:'v',du:'2:44',mp4:'https://plan-pro123.vercel.app/academia/v/plan-de-accion-guia.mp4',kw:'plan accion arranque explosivo 48 horas inicio'},
+ vplan:{t:'Video guía: Mi Plan de Acción',d:'Cómo armar tu plan, tu lista y tus invitaciones con la herramienta.',k:'v',du:'2:44',mp4:'https://new-generaxion.vercel.app/academia/v/plan-de-accion-guia.mp4',kw:'plan accion arranque explosivo 48 horas inicio'},
  pao:{t:'Plan de Acción oficial (PDF)',d:'Documento oficial de Fuxion.',k:'d',u:'https://drive.google.com/file/d/1zjYV4l4wtpw_loM_PRLuy6Nwag1hVDsn/view',kw:'plan accion oficial pdf'},
  o4:{t:'Mis indicadores',d:'Puntos, semanas y quién compró.',k:'t',du:'1:55',yt:'KAc1spqRozU',dr:'1gT-1Cx8yCIitiUdfcilAU9rNx5RRknXj',kw:'indicadores puntos offix induccion'},
  vpro:{t:'Video: Bonos Pro 1, 2 y 3',d:'Cómo se gana con tus clientes cada periodo.',k:'v',du:'2:01',yt:'XCBpt6ldQFY',dr:'1yc6BbWPV8Nolo3IQ18DXQv4xCoxOD407',kw:'pro bono cliente preferente ganar'},
@@ -231,7 +231,7 @@ const P={
  prd:{t:'Presentación 2: Productos',d:'El producto único que vas a presentar.',k:'v',kw:'presentacion productos'},
  neg:{t:'Presentación 3: Negocio',d:'Cómo funciona el negocio.',k:'v',kw:'presentacion negocio plan'},
  seg:{t:'Seguimiento en 3 niveles',d:'Volver a conversar sin perseguir.',k:'v',kw:'seguimiento fidelizar'},
- hcli:{t:'Todos los tutoriales para clientes (un link)',d:'Una sola página con los 5 videos, para mandarla a tus clientes.',k:'h',u:CLI,kw:'clientes tutoriales todos link general'},
+ hcli:{t:'Todos los tutoriales para clientes (un link)',d:'Una sola página con los 4 videos, para mandarla a tus clientes.',k:'h',u:CLI,kw:'clientes tutoriales todos link general'},
  hofx:{t:'Todos los tutoriales de Offix (un link)',d:'Una sola página con los 5 tutoriales para socios.',k:'h',u:TOUR,kw:'offix tutoriales todos link general'},
  c6:{t:'Comprar en tu tienda',d:'Cómo compra tu cliente, paso a paso.',k:'t',du:'1:59',yt:'pd0r9lAbIHo',dr:'18sG5zOXcSxiULwrn8daGap0Ct1Ll5f3L',kw:'cliente comprar tienda pedido'},
  c7:{t:'Autoenvío',d:'Cómo activa y edita su autoenvío.',k:'t',du:'1:42',yt:'0bR_3cFN_Ew',dr:'1qNA9lEHA32aZbnN4PgkDuzkOAY2nOm4U',kw:'autoenvio cliente recompra'},
@@ -260,7 +260,7 @@ const CATS=[
 ];
 const ST=[
  {k:'arr',n:'▲',t:'Arranque',d:'Tus primeros días',g:'Tu plan listo y agendado con tu patrocinador',s:['plan','vplan','o4','pao'],x:'Es tu inducción. Armas tu plan, conoces tu oficina virtual (Offix) y sabes qué hacer en tus primeras 48 horas.'},
- {k:'ven',n:'1',t:'Vender',d:'Tu cartera de clientes',g:'Tu Pro 1',s:['vpro','o1','o2','o5','deck','drx'],x:'Consigues tus primeros clientes preferentes. Con 6 clientes de 35 puntos y 500 puntos en el periodo alcanzas el Pro 1.'},
+ {k:'ven',n:'1',t:'Vender',d:'Tu cartera de clientes',g:'Tu Pro 1',s:['vpro','o1','o2','o5','deck','drx','hcli'],x:'Consigues tus primeros clientes preferentes. Con 6 clientes de 35 puntos y 500 puntos en el periodo alcanzas el Pro 1.'},
  {k:'afi',n:'2',t:'Afiliar',d:'Tus primeros socios',g:'Fast Track y Pro 2',s:['vft','o3','deck','acu','info','ind','prd','neg'],x:'Invitas a otras personas a emprender contigo. Cuando un nuevo socio arranca bien, se activa el Fast Track para los dos.'},
  {k:'fid',n:'3',t:'Fidelizar',d:'Que se queden y recompren',g:'Los mismos clientes cada periodo',s:['seg','hcli','c6','c7','c8','c9','cg'],x:'Cuidas a tus clientes para que vuelvan a comprar cada periodo: autoenvío, seguimiento y buena atención.'},
  {k:'lid',n:'4',t:'Liderar',d:'Acompaña a tu equipo',g:'De Team Builder a Leader X',s:['vlx'],x:'Acompañas a tus socios para que ellos también vendan y afilien. Aquí empiezas a subir de rango.'},
