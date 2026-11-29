@@ -412,6 +412,7 @@ textarea.story{width:100%;font-family:inherit;font-size:16px;line-height:1.5;col
   </div>
   <div class="card ai" id="coachBox" hidden><label class="f">💬 Pregúntale al coach</label>
     <p class="mini" style="margin:0 0 8px">Cómo invitar, qué responder, cómo presentar, qué sigue con un contacto, cómo usar esta herramienta… Pregunta como le preguntarías a tu patrocinador.</p>
+    <div style="display:flex;align-items:center;gap:8px;margin:0 0 8px"><span class="mini" style="margin:0">Tu país (para precios):</span><select id="coachPais" style="flex:1"><option value="PE">🇵🇪 Perú</option><option value="AR">🇦🇷 Argentina</option><option value="BO">🇧🇴 Bolivia</option><option value="BR">🇧🇷 Brasil</option><option value="CL">🇨🇱 Chile</option><option value="CO">🇨🇴 Colombia</option><option value="CR">🇨🇷 Costa Rica</option><option value="EC">🇪🇨 Ecuador</option><option value="US">🇺🇸 Estados Unidos</option><option value="GT">🇬🇹 Guatemala</option><option value="PA">🇵🇦 Panamá</option><option value="ES">🇪🇸 España</option><option value="AT">🇦🇹 Austria</option><option value="IE">🇮🇪 Irlanda</option></select></div>
     <div id="coachLog"></div>
     <textarea id="coachTxt" rows="2" placeholder="Ej. Mi amigo me dijo que es pirámide, ¿qué le respondo?"></textarea>
     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn teal" id="coachGo" style="flex:1">Preguntar</button><button class="btn ghost" id="coachClr" style="font-size:14px">Nueva</button></div>
@@ -948,12 +949,13 @@ Responde solo JSON: {"opciones":[{"titulo":"2-4 palabras","mensaje":"..."},{"tit
   if(m.r==='u'){d.style.textAlign='right';d.style.fontWeight='700';d.style.fontSize='15px'}d.textContent=m.t;
   if(m.r==='a'){const b=document.createElement('button');b.className='copy';b.textContent='Copiar';b.onclick=()=>copyTxt(m.t);d.append(document.createElement('br'),b)}L.append(d)})};
  draw();
+ const PS=$('coachPais');PS.value=S.pais||'PE';PS.onchange=()=>{S.pais=PS.value;save()};
  $('coachClr').onclick=()=>{H=[];try{localStorage.removeItem(HK)}catch(e){}draw()};
  $('coachGo').onclick=async()=>{const q=$('coachTxt').value.trim();if(!q){toast('Escribe tu pregunta');$('coachTxt').focus();return}
   const hoy=new Date().toISOString().slice(0,10);let u={d:'',n:0};try{u=JSON.parse(localStorage.getItem(LK))||u}catch(e){}if(u.d!==hoy)u={d:hoy,n:0};
   if(u.n>=25){toast('Llegaste al límite de hoy. Mañana tienes más.');return}
   $('coachGo').disabled=true;$('coachGo').textContent='Pensando…';
-  try{const q2=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modo:'pregunta',q,hist:H.slice(-6),nombre:S.nombre||'',patro:S.patro||''})});
+  try{const q2=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modo:'pregunta',q,hist:H.slice(-6),nombre:S.nombre||'',patro:S.patro||'',pais:S.pais||'PE'})});
    if(q2.status===429){toast('Llegaste al límite de hoy. Mañana tienes más.')}
    else if(!q2.ok)throw 0;
    else{const a=await q2.json();H.push({r:'u',t:q},{r:'a',t:String(a.respuesta||'').replace(/\*\*|__|^#+\s*/gm,'')});H=H.slice(-12);u.n++;

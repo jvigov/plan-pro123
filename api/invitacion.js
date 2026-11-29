@@ -1,7 +1,7 @@
 // Coach New Generaxion para "Mi Plan de Acción": arma invitaciones y responde preguntas.
 // Clave en Vercel: ANTHROPIC_API_KEY. Conocimiento en api/_lib/conocimiento.js.
 const KB = require('./_lib/conocimiento.js');
-const PROD = require('./_lib/productos_pe.js');
+const PROD = require('./_lib/productos.js');
 const LIM_IP = 25;      // usos por persona (IP) al día
 const LIM_DIA = 2000;   // tope total al día
 const MODEL = process.env.IA_MODEL || 'claude-haiku-5-5';
@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
   b = b || {};
   const nombre = corta(b.nombre, 60) || 'el socio';
   const patro = corta(b.patro, 60);
-  const ctx = `\n\n# CONTEXTO DE ESTE SOCIO\nNombre: ${nombre}.${patro ? ' Su patrocinador: ' + patro + '.' : ''}`;
+  const ctx = `\n\n# CONTEXTO DE ESTE SOCIO\nNombre: ${nombre}.${patro ? ' Su patrocinador: ' + patro + '.' : ''} País: ${PROD.NOMBRES[String(b.pais||'PE').toUpperCase()] || 'Perú'}.`;
 
   try {
     if (b.modo === 'pregunta') {
@@ -51,7 +51,8 @@ module.exports = async (req, res) => {
       while (hist.length && hist[0].role !== 'user') hist.shift();
       const msgs = hist.concat([{ role: 'user', content: q }]);
       cuentas.set(ip, n + 1); total++;
-      const txt = await claude(key, KB + PROD + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin asteriscos, negritas, títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
+      const P = PROD(String(b.pais || 'PE').toUpperCase());
+      const txt = await claude(key, KB + P.texto + ctx + `\n\n# FORMATO\nResponde en máximo 120 palabras, en texto simple para celular (sin asteriscos, negritas, títulos markdown ni tablas; puedes usar viñetas cortas con "•"). Termina con el siguiente paso concreto. Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`, msgs, 900);
       return res.status(200).json({ respuesta: txt });
     }
 
