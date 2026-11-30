@@ -297,16 +297,18 @@ let PREV='inicio';$('hoy').onclick=()=>{if(R==='calendario'){go(PREV)}else{PREV=
 /* Piezas */
 function row(id){const p=P[id],[ty,col,ic]=TY[p.k];return`<button class="item ${S.done[id]?'done':''}" data-p="${id}"><span class="ic" style="background:${col}">${svg(ic)}</span><span><b>${p.t}</b><span>${ty} · ${p.d}</span></span><span class="du">${p.du||''}</span></button>`}
 function bindRows(root){root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>b.dataset.p==='drx'?go('productos'):openSheet(b.dataset.p))}
-function openSheet(id){const p=P[id];if(!p)return;const[ty,col]=TY[p.k],isVid=p.k==='v'||p.k==='t',share=base()+'#'+id,wa='https://wa.me/?text='+encodeURIComponent(p.t+' · Academia New Generaxion: '+share);
+function openSheet(id){const p=P[id];if(!p)return;const[ty,col]=TY[p.k],isVid=p.k==='v'||p.k==='t',share=p.yt?'https://youtu.be/'+p.yt:(p.u||p.mp4||base()+'#'+id),wa=waLink(p.t+': '+share);
  $('sheetPn').innerHTML=`<div class="grab"></div><span class="meta" style="color:${col};font-weight:700">${ty}${p.du?' · '+p.du:''}</span><h2 id="shT" style="font-size:22px;margin-top:4px">${p.t}</h2><p class="meta" style="margin:4px 0 0">${p.d}</p>
  ${p.mp4&&!p.yt&&EMB?`<div class="player vert" style="padding:0;overflow:hidden"><video src="${p.mp4}" controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"></video></div>`:''}${p.yt&&EMB?`<div class="player vert" style="padding:0;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0&playsinline=1" title="${p.t}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<div style="height:12px"></div>`}
  <div class="acts">${p.mp4&&!p.yt?`<a class="btn" href="${p.mp4}" target="_blank" rel="noopener">${svg('play')}${EMB?'Abrir aparte':'Ver'}</a><a class="btn ghost" href="${p.mp4}" target="_blank" rel="noopener" download>${svg('dl')}Descargar</a>`:p.yt?`<a class="btn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">${svg('play')}${EMB?'Abrir en YouTube':'Ver'}</a><a class="btn ghost" href="https://drive.google.com/uc?export=download&id=${p.dr}" target="_blank" rel="noopener">${svg('dl')}Descargar</a>`:p.u?`<a class="btn" href="${p.u}" target="_blank" rel="noopener" style="grid-column:1/-1">${svg('ext')}Abrir</a>`:`<button class="btn ghost" disabled style="grid-column:1/-1">Disponible muy pronto</button>`}
- <button class="btn ghost" id="cp">${svg('link')}Copiar link</button><a class="btn ghost" href="${wa}" target="_blank" rel="noopener">${svg('wa')}WhatsApp</a></div>
+ <button class="btn ghost" id="cp">${svg('link')}Copiar link</button><a class="btn ghost" href="${wa}"${wa.startsWith('http')?' target="_blank" rel="noopener"':''}>${svg('wa')}WhatsApp</a></div>
  <button class="btn ghost" id="mk" style="width:100%;margin-top:8px">${S.done[id]?'✓ Hecho · tocar para desmarcar':'Marcar como hecho'}</button>
  `;
  $('sheet').classList.add('on');
- $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(share);toast('Link copiado')}catch(e){toast('No se pudo copiar')}};
+ $('cp').onclick=async()=>{toast(await copyTxt(share)?'Link copiado':'No se pudo copiar')};
  $('mk').onclick=()=>{S.done[id]=!S.done[id];save();closeSheet();render();toast(S.done[id]?'Marcado como hecho':'Desmarcado')}}
+function waLink(t){const m=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);return (m?'whatsapp://send?text=':'https://api.whatsapp.com/send?text=')+encodeURIComponent(t)}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
 function closeSheet(){$('sheet').classList.remove('on')}
 $('sheet').querySelector('[data-close]').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
@@ -426,8 +428,8 @@ function bindDoctor(){const f=$('dform');if(!f)return;
  $('dq').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(130,e.target.scrollHeight)+'px'};
  $('dpais').onchange=e=>{DR.pais=e.target.value;try{localStorage.setItem('drPais',DR.pais)}catch(x){}};
  document.querySelectorAll('.dchip').forEach(b=>b.onclick=()=>dAsk(b.textContent));
- document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(DR.msgs[+b.dataset.dc].t);toast('Copiado')}catch(e){toast('No se pudo copiar')}});
- document.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(DR.msgs[+b.dataset.dw].t.replace(/\*\*/g,'*'));a.target='_blank';a.rel='noopener';a.click()})}
+ document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{toast(await copyTxt(DR.msgs[+b.dataset.dc].t)?'Copiado':'No se pudo copiar')});
+ document.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const a=document.createElement('a');a.href=waLink(DR.msgs[+b.dataset.dw].t.replace(/\*\*/g,'*'));if(a.href.startsWith('http')){a.target='_blank';a.rel='noopener'}a.click()})}
 
 
 const TABS=[['inicio','Inicio','home'],['camino','Camino','path'],['productos','Doctor IA','doc2'],['biblioteca','Biblioteca','lib'],['calendario','Calendario','cal']];
