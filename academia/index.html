@@ -215,6 +215,7 @@ const TY={v:['Video','var(--cV)','play'],t:['Tutorial','var(--cT)','phone'],h:['
 /* Catálogo único. Ubicación = BORRADOR para revisar con Johnatan */
 const P={
  plan:{t:'Mi Plan de Acción',d:'Tu meta, tu historia, tu lista y cómo invitar.',k:'h',u:PLAN,kw:'plan accion lista invitar meta arranque 48 horas'},
+ vtour:{t:'Tour de la academia: qué usar y dónde',d:'Recorrido de 3 minutos: qué usar en cada situación y dónde encontrarlo.',k:'v',du:'3:24',yt:'ewf0wrROJaE',mp4:'https://new-generaxion.vercel.app/academia/v/tour-academia.mp4',kw:'tour academia guia como usar donde encontrar inicio nuevo'},
  vplan:{t:'Video guía: Mi Plan de Acción',d:'Cómo armar tu plan, tu lista y tus invitaciones con la herramienta.',k:'v',du:'2:44',yt:'4LrUIFucdfY',mp4:'https://new-generaxion.vercel.app/academia/v/plan-de-accion-guia.mp4',kw:'plan accion arranque explosivo 48 horas inicio'},
  pao:{t:'Plan de Acción oficial (PDF)',d:'Documento oficial de Fuxion.',k:'d',u:'https://drive.google.com/file/d/1zjYV4l4wtpw_loM_PRLuy6Nwag1hVDsn/view',kw:'plan accion oficial pdf'},
  o4:{t:'Mis indicadores',d:'Puntos, semanas y quién compró.',k:'t',du:'1:55',yt:'KAc1spqRozU',dr:'1gT-1Cx8yCIitiUdfcilAU9rNx5RRknXj',kw:'indicadores puntos offix induccion'},
@@ -250,7 +251,7 @@ const P={
  aw:{t:'Material oficial (aware-play)',d:'Descargables y presentaciones de Fuxion.',k:'o',u:AW+'/',kw:'material oficial aware descargables'}
 };
 const CATS=[
- {id:'arr',t:'Arranque',d:'Tus primeros días',c:'var(--cH)',ic:'path',items:['plan','vplan','o4','pao','hofx']},
+ {id:'arr',t:'Arranque',d:'Tus primeros días',c:'var(--cH)',ic:'path',items:['vtour','plan','vplan','o4','pao','hofx']},
  {id:'cli',t:'Para tus clientes',d:'Comprar, autoenvío, pedidos',c:'var(--cT)',ic:'user',items:['hcli','c6','c7','c8','c9','cg']},
  {id:'ofx',t:'Usa tu Offix',d:'Los 5 tutoriales',c:'var(--cT)',ic:'phone',items:['hofx','o1','o2','o3','o4','o5']},
  {id:'gan',t:'Cómo ganas',d:'Pro, Fast Track, rangos',c:'var(--cV)',ic:'coin',items:['vpro','vft','vlx','vrg']},
@@ -259,7 +260,7 @@ const CATS=[
  {id:'doc',t:'Material a la mano',d:'Para explicar y presentar',c:'var(--cD)',ic:'doc',items:['drx','pro123','pao','mas','esp','aw']}
 ];
 const ST=[
- {k:'arr',n:'▲',t:'Arranque',d:'Tus primeros días',g:'Tu plan listo y agendado con tu patrocinador',s:['plan','vplan','o4','pao','hofx'],x:'Es tu inducción. Armas tu plan, conoces tu oficina virtual (Offix) y sabes qué hacer en tus primeras 48 horas.'},
+ {k:'arr',n:'▲',t:'Arranque',d:'Tus primeros días',g:'Tu plan listo y agendado con tu patrocinador',s:['vtour','plan','vplan','o4','pao','hofx'],x:'Es tu inducción. Armas tu plan, conoces tu oficina virtual (Offix) y sabes qué hacer en tus primeras 48 horas.'},
  {k:'ven',n:'1',t:'Vender',d:'Tu cartera de clientes',g:'Tu Pro 1',s:['vpro','o1','o2','o5','deck','drx','hcli'],x:'Consigues tus primeros clientes preferentes. Con 6 clientes de 35 puntos y 500 puntos en el periodo alcanzas el Pro 1.'},
  {k:'afi',n:'2',t:'Afiliar',d:'Tus primeros socios',g:'Fast Track y Pro 2',s:['vft','o3','deck','acu','info','ind','prd','neg'],x:'Invitas a otras personas a emprender contigo. Cuando un nuevo socio arranca bien, se activa el Fast Track para los dos.'},
  {k:'fid',n:'3',t:'Fidelizar',d:'Que se queden y recompren',g:'Los mismos clientes cada periodo',s:['seg','hcli','c6','c7','c8','c9','cg'],x:'Cuidas a tus clientes para que vuelvan a comprar cada periodo: autoenvío, seguimiento y buena atención.'},
