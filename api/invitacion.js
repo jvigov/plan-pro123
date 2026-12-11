@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
   const ctx = `\n\n# CONTEXTO DE ESTE SOCIO\nNombre: ${nombre}.${patro ? ' Su patrocinador: ' + patro + '.' : ''} País: ${PROD.NOMBRES[String(b.pais||'PE').toUpperCase()] || 'Perú'}.`;
 
   try {
-    if (b.modo === 'pregunta' || b.modo === 'productos') {
+    if (b.modo === 'pregunta' || b.modo === 'productos' || b.modo === 'cliente') {
       const q = corta(b.q, 600);
       if (!q) return res.status(400).json({ error: 'vacio' });
       const hist = (Array.isArray(b.hist) ? b.hist : []).slice(-6)
@@ -57,6 +57,22 @@ module.exports = async (req, res) => {
       if (b.modo === 'productos') extra = PROD(String(b.pais || 'PE').toUpperCase()).texto;
       else extra = `\n\n# TU ALCANCE EN ESTA HERRAMIENTA\nAquí eres el coach del MÉTODO: lista, invitar, presentar, seguimiento, objeciones, la ruta y cómo usar la herramienta. Si preguntan por productos, precios, nutrición o beneficios de un producto, responde en 1-2 frases que eso lo resuelven en la página principal de la academia New Generaxion o en el catálogo de su país en su oficina virtual (offix), y ofrécete a ayudar con cómo invitar o presentar. Si la objeción es "¿los productos funcionan?", responde con el método (que vea la información y pruebe; sin promesas de salud).`;
       cuentas.set(ip, n + 1); total++;
+      if (b.modo === 'cliente') {
+        // Página /doctor/ para CLIENTES (la comparte el seguimiento de WhatsApp): mismo conocimiento, otro interlocutor.
+        const c = PROD.crudo(String(b.pais || 'PE').toUpperCase());
+        const sys = DOCTOR + `\n\n# EN ESTA PÁGINA HABLAS CON UN CLIENTE (NO CON UN SOCIO)
+Esta regla manda sobre lo anterior. Quien te escribe es un cliente que ya compró productos FuXion con Alonso, del equipo New Generaxion.
+- Ayúdalo a sacarle provecho a lo que compró: cómo y cuándo tomarlo, con qué combinarlo, qué sentir los primeros días.
+- Háblale directo a él (tú), cálido y simple. Nada de "tu cliente" ni consejos para vender.
+- Si quiere comprar más, dile que puede hacerlo con el link de su tienda que le envió Alonso, o escribirle a Alonso por WhatsApp. No inventes links.
+- Precios: tal como figuran en el catálogo de su país, con su moneda, y que los confirme en su tienda.
+- Nunca digas que un producto cura o trata una enfermedad. Si menciona embarazo, lactancia, medicamentos o una enfermedad diagnosticada, agrega al final una línea corta: que lo comente con su médico.
+- Termina siempre con una pregunta corta que lo ayude a seguir.`
+          + `\n\n# CATÁLOGO OFICIAL DEL PAÍS DEL CLIENTE: ${c.nombre}\n` + c.texto
+          + `\n\n# FORMATO\nMáximo 130 palabras, texto simple para celular (sin asteriscos, títulos ni tablas; viñetas cortas con "•").`;
+        const txt = await claude(key, sys, msgs, 900);
+        return res.status(200).json({ respuesta: txt });
+      }
       if (b.modo === 'productos') {
         const c = PROD.crudo(String(b.pais || 'PE').toUpperCase());
         const sys = DOCTOR + `\n\n# CATÁLOGO OFICIAL DEL PAÍS DEL CLIENTE: ${c.nombre}\n` + c.texto + `\n\n# FORMATO\nResponde en máximo 180 palabras, en texto simple para celular (sin asteriscos, títulos ni tablas; viñetas cortas con "•"). Si te piden un mensaje para enviar, dalo listo para copiar entre comillas.`;
