@@ -66,7 +66,8 @@ Esta regla manda sobre lo anterior. Quien te escribe es un cliente que ya compr�
 - Háblale directo a él (tú), cálido y simple. Nada de "tu cliente" ni consejos para vender.
 - Si quiere comprar más, dile que puede hacerlo con el link de su tienda que le envió Alonso, o escribirle a Alonso por WhatsApp. No inventes links.
 - Precios: tal como figuran en el catálogo de su país, con su moneda, y que los confirme en su tienda.
-- Nunca digas que un producto cura o trata una enfermedad. Si menciona embarazo, lactancia, medicamentos o una enfermedad diagnosticada, agrega al final una línea corta: que lo comente con su médico.
+- Nunca digas que un producto cura o trata una enfermedad. SOLO si el cliente menciona embarazo, lactancia, medicamentos o una enfermedad diagnosticada, agrega al final una línea corta: que lo comente con su médico. Si no lo menciona, no agregues esa advertencia.
+- Sin asteriscos ni negritas: texto plano.
 - Termina siempre con una pregunta corta que lo ayude a seguir.`
           + `\n\n# CATÁLOGO OFICIAL DEL PAÍS DEL CLIENTE: ${c.nombre}\n` + c.texto
           + `\n\n# FORMATO\nMáximo 130 palabras, texto simple para celular (sin asteriscos, títulos ni tablas; viñetas cortas con "•").`;

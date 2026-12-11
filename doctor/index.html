@@ -67,7 +67,7 @@ async function ask(t){
     const r=await fetch('/api/invitacion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modo:'cliente',pais:sel.value,q:t,hist})});
     const j=await r.json().catch(()=>({}));
     const txt=r.ok&&j.respuesta?j.respuesta:(r.status===429?'Por hoy llegaste al límite de preguntas. Escríbele a Alonso por WhatsApp y te ayuda.':'No pude responder ahora. Inténtalo en un momento o escríbele a Alonso por WhatsApp.');
-    w.textContent=txt; if(r.ok&&j.respuesta){hist.push({r:'u',t},{r:'a',t:txt});hist=hist.slice(-6)}
+    w.textContent=txt.replace(/\*\*|__/g,''); if(r.ok&&j.respuesta){hist.push({r:'u',t},{r:'a',t:txt});hist=hist.slice(-6)}
   }catch(e){w.textContent='No pude conectarme. Revisa tu internet e inténtalo de nuevo.'}
   busy=false; $('b').disabled=false; w.scrollIntoView({block:'end',behavior:'smooth'});
 }
